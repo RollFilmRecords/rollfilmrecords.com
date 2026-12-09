@@ -17,15 +17,19 @@
 </head><body>
 <video id="a" src="loops/flying-v.mp4" autoplay muted loop playsinline preload="auto"></video>
 <video id="b" src="loops/flying-v-back-half-neg.mp4" muted loop playsinline preload="auto"></video>
+<video id="c" src="loops/ernest-loop.mp4" muted loop playsinline preload="auto" style="visibility:hidden"></video>
 <audio id="s1" src="loops/box-12min.mp3" preload="auto"></audio>
 <audio id="s2" src="loops/zool-12min.mp3" preload="auto"></audio>
+<audio id="s3" src="loops/ernest-album.mp3" preload="auto"></audio>
 <script>
 (function(){
-var A=document.getElementById("a"),B=document.getElementById("b"),S1=document.getElementById("s1"),S2=document.getElementById("s2"),go=false;
-A.muted=true;B.muted=true;var p=A.play();if(p&&p.catch)p.catch(function(){});
+var A=document.getElementById("a"),B=document.getElementById("b"),S1=document.getElementById("s1"),S2=document.getElementById("s2"),C=document.getElementById("c"),S3=document.getElementById("s3"),go=false;
+A.muted=true;B.muted=true;C.muted=true;var p=A.play();if(p&&p.catch)p.catch(function(){});
 function swap(from,to){try{to.currentTime=0;}catch(e){}var q=to.play();if(q&&q.catch)q.catch(function(){});to.style.visibility="visible";from.style.visibility="hidden";from.pause();}
-S1.addEventListener("ended",function(){swap(A,B);S2.currentTime=0;S2.play();});
-S2.addEventListener("ended",function(){swap(B,A);S1.currentTime=0;S1.play();});
+function next(from,to,snd){swap(from,to);try{snd.currentTime=0;}catch(e){}snd.play();}
+S1.addEventListener("ended",function(){next(A,B,S2);});
+S2.addEventListener("ended",function(){next(B,C,S3);});
+S3.addEventListener("ended",function(){next(C,A,S1);});
 var ev=["pointerdown","click","touchstart","keydown"];
 function start(){if(go)return;var q=S1.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}
 ev.forEach(function(e){document.addEventListener(e,start,true);});
