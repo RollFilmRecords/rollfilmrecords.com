@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roll Film Records</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;opacity:0}video.on{opacity:1}</style>
+</head><body>
+<video class="on" src="../loops/r01.mp4" autoplay muted playsinline preload="auto"></video>
+<video muted playsinline preload="auto"></video>
+<script>
+(function(){
+// Flying V: Aviatresses 18s (3x), FWYW car 12s (2x), gun 6s (1x), cassettes 9s (1x), friars back cover 12s (2x), repeat
+var srcs=["../loops/r01.mp4","../loops/r05.mp4","../loops/r09.mp4","../loops/c01.mp4","../loops/r10.mp4"],PL=[3,2,1,1,2];
+var v=document.querySelectorAll("video"),cur=0,idx=0,plays=0;
+v[1].src=srcs[1];v[1].load();
+for(var k=0;k<2;k++){(function(el){el.muted=true;el.addEventListener("ended",function(){
+  if(el!==v[cur])return;plays++;
+  if(plays<PL[idx]){el.currentTime=0;el.play();return;}
+  plays=0;idx=(idx+1)%srcs.length;var nxt=v[1-cur];
+  nxt.currentTime=0;nxt.play();nxt.className="on";el.className="";cur=1-cur;
+  setTimeout(function(){el.src=srcs[(idx+1)%srcs.length];el.load();},300);
+});})(v[k]);}
+var p0=v[0].play();if(p0&&p0.catch)p0.catch(function(){});
+})();
+</script>
+</body></html>
