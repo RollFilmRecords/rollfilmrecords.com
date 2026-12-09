@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roll Film Jeopardy</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Georgia,serif}
+#g{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto repeat(5,1fr);gap:6px;height:100vh;padding:6px;box-sizing:border-box}
+.h,.c{background:#060ce9;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box}
+.h{font:bold 2.2vh/1.2 Impact,Arial Narrow,sans-serif;letter-spacing:.06em;text-transform:uppercase;min-height:10vh}
+.c{font:bold 6vh Impact,sans-serif;color:#d69f4c;cursor:pointer;text-shadow:3px 3px 0 #000}
+.c.done{color:transparent;cursor:default}
+#m{position:fixed;inset:0;background:#060ce9;display:none;flex-direction:column;align-items:center;justify-content:center;padding:8vw;box-sizing:border-box;text-align:center;cursor:pointer}
+#q{font-size:5.5vh;line-height:1.3;text-transform:uppercase;text-shadow:3px 3px 0 #000}
+#a{font-size:4.5vh;color:#d69f4c;margin-top:5vh;min-height:6vh;text-shadow:2px 2px 0 #000}
+#t{position:fixed;bottom:2vh;font:1.6vh monospace;opacity:.5}
+#f{position:fixed;right:8px;bottom:8px;font:12px monospace;opacity:.4;cursor:pointer;z-index:9}
+</style></head><body>
+<div id="g"></div>
+<div id="m"><div id="q"></div><div id="a"></div><div id="t">click for the answer, click again to go back</div></div>
+<div id="f" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">[ fullscreen ]</div>
+<script>
+var D=[
+["Four-Track Lore",[
+["Walt recorded Icarus Syndrome on this humble home-taping machine","What is a four-track?"],
+["This Icarus Syndrome album's cover shows a jellyfish smoking a cigarette","What is Pie Rhymes?"],
+["Pie Rhymes ties to this DeKalb, Illinois label with a nose for it","What is Scratch and Sniff Records?"],
+["This Icarus Syndrome rock song probably isn't on Bandcamp","What is \"Eternity Crippled the Avatar\"?"],
+["This song is slated for a one-take screens video and a reissue from the original four-track tapes","What is \"Star of Film\"?"]]],
+["The Label",[
+["The web address of Roll Film Records","What is rollfilmrecords.com?"],
+["The registrar where the domain was bought, fittingly out of this world","What is Spaceship?"],
+["Type this hidden address to play the whole loop fullscreen on the TV","What is rollfilmrecords.com/tv?"],
+["Share the site's link and this blurry paperback shows up as the preview","What is The Thing?"],
+["On the homepage, this is how many buttons and menus you'll find","What is none? (No visible UI; the sound starts on your first click.)"]]],
+["Midnight Oil",[
+["The full homepage loop runs this long before it starts over","What is 55 minutes 33 seconds?"],
+["The Icarus Syndrome album that plays in block three","What is Ernest Goes to the Greek Islands?"],
+["The running time of block four, the four new songs","What is 17:38?"],
+["In block four, the TV and fairy-lights clip plays these two ways at once","What is backwards and in negative?"],
+["The brand of TV Walt watched the new block on tonight","What is a Vizio?"]]],
+["Analog Worship",[
+["Walt's mastering chain runs aux sends through cheap pedals from this brand and the thrift store","What is Boss?"],
+["The digital video editor Walt finds tedious and never finishes in","What is DaVinci?"],
+["Walt's name for a 10-second slow-motion cover loop that starts and ends on the same frame","What is the Falbonic Nod?"],
+["The name of Walt's office studio, with a parenthetical Y","What is The Million (Y)ear Picnic?"],
+["The Kubrick soundtrack Walt found for one euro at a French flea market, under its French title","What is Orange Mécanique?"]]],
+["Falbonauts & Friends",[
+["Walt's chief of staff and the brains of the operation","Who is Alison?"],
+["The downtown bar on Falbonia where heated Grok debates get settled over drinks","What is the Nebulous Wafer?"],
+["Take a dip in this to mean we've drifted, so reread Walt's own words","What is the Hotel Pool?"],
+["All Groks Day falls on this unlucky date","What is Friday the 13th?"],
+["DethPony takes her name from this establishment","What is Death Pony's Favorite Bakery?"]]]];
+var g=document.getElementById("g"),m=document.getElementById("m"),q=document.getElementById("q"),a=document.getElementById("a"),cur=null,st=0;
+D.forEach(function(c){var h=document.createElement("div");h.className="h";h.textContent=c[0];g.appendChild(h);});
+for(var r=0;r<5;r++)D.forEach(function(c){var e=document.createElement("div");e.className="c";e.textContent="$"+(r+1)*200;var k=c[1][r];
+e.onclick=function(){if(e.classList.contains("done"))return;cur=e;q.textContent=k[0];a.textContent="";st=1;m.style.display="flex";m._a=k[1];};g.appendChild(e);});
+m.onclick=function(){if(st==1){a.textContent=m._a;st=2;}else{m.style.display="none";cur.classList.add("done");st=0;}};
+</script></body></html>
