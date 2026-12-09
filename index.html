@@ -4,11 +4,11 @@
 <title>Roll Film Records</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;opacity:0}video.on{opacity:1}</style>
 </head><body>
-<video class="on" src="opener.mp4" autoplay muted playsinline preload="auto"></video>
+<video class="on" src="loops/r01.mp4" autoplay muted playsinline preload="auto"></video>
 <video muted playsinline preload="auto"></video>
 <script>
 (function(){
-var srcs=["opener.mp4","loop-06.mp4","loop-11.mp4"],PLAYS=3;
+var srcs=["loops/r01.mp4","loops/r02.mp4","loops/r03.mp4","loops/r04.mp4","loops/r05.mp4","loops/r06.mp4","loops/r07.mp4","loops/r08.mp4","loops/r09.mp4","loops/r10.mp4","loops/r11.mp4","loops/r12.mp4","loops/r13.mp4","loops/r14.mp4","loops/r15.mp4","loops/r16.mp4","loops/r17.mp4","loops/r18.mp4","loops/r19.mp4"],PLAYS=3;
 var v=document.querySelectorAll("video"),cur=0,idx=0,plays=0;
 v[1].src=srcs[1];v[1].load();
 for(var k=0;k<2;k++){(function(el){el.muted=true;el.addEventListener("ended",function(){
