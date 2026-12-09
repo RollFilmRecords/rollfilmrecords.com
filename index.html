@@ -6,9 +6,10 @@
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover}</style>
 </head><body>
 <video src="loops/flying-v.mp4" autoplay muted loop playsinline preload="auto"></video>
+<audio src="loops/box-12min.mp3" loop preload="auto"></audio>
 <script>
 (function(){var v=document.querySelector("video");v.muted=true;
 var p=v.play();if(p&&p.catch)p.catch(function(){});
-v.addEventListener("ended",function(){v.currentTime=0;v.play();});})();
+v.addEventListener("ended",function(){v.currentTime=0;v.play();});var a=document.querySelector("audio"),go=false,ev=["pointerdown","click","touchstart","keydown"];function start(){if(go)return;var q=a.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}ev.forEach(function(e){document.addEventListener(e,start,true);});})();
 </script>
 </body></html>
