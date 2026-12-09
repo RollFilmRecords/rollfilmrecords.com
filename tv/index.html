@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Roll Film Records</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:pointer}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#b,#c,#d{visibility:hidden}
+#h{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;opacity:.35;font:14px monospace;letter-spacing:.2em;transition:opacity 1s;pointer-events:none}
+body.on{cursor:none}body.on #h{opacity:0}
+</style></head><body>
+<video id="a" src="../loops/flying-v.mp4" muted loop playsinline preload="auto"></video>
+<video id="b" src="../loops/flying-v-back-half-neg.mp4" muted loop playsinline preload="auto"></video>
+<video id="c" src="../loops/ernest-loop-2.mp4" muted loop playsinline preload="auto"></video>
+<video id="d" src="../loops/ernest-rev-neg.mp4" muted loop playsinline preload="auto"></video>
+<audio id="s1" src="../loops/box-12min.mp3" preload="auto"></audio>
+<audio id="s2" src="../loops/zool-12min.mp3" preload="auto"></audio>
+<audio id="s3" src="../loops/ernest-album.mp3" preload="auto"></audio>
+<audio id="s4" src="../loops/block4-album.mp3" preload="auto"></audio>
+<div id="h">CLICK</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var A=$("a"),B=$("b"),C=$("c"),D=$("d"),S1=$("s1"),S2=$("s2"),S3=$("s3"),S4=$("s4"),go=false;
+function pl(m){var q=m.play();if(q&&q.catch)q.catch(function(){});}
+pl(A);
+function next(from,to,snd){try{to.currentTime=0;}catch(e){}pl(to);to.style.visibility="visible";from.style.visibility="hidden";from.pause();try{snd.currentTime=0;}catch(e){}pl(snd);}
+S1.onended=function(){next(A,B,S2)};S2.onended=function(){next(B,C,S3)};
+S3.onended=function(){next(C,D,S4)};S4.onended=function(){next(D,A,S1)};
+function fs(){var e=document.documentElement,r=e.requestFullscreen||e.webkitRequestFullscreen;if(r&&!document.fullscreenElement){try{r.call(e)}catch(x){}}}
+document.addEventListener("click",function(){fs();if(!go){go=true;document.body.className="on";try{A.currentTime=0;S1.currentTime=0;}catch(e){}pl(A);pl(S1);}});
+document.addEventListener("dblclick",function(){if(document.fullscreenElement)document.exitFullscreen();});
+})();
+</script></body></html>
