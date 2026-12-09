@@ -7,13 +7,17 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Georgia,se
 .c{font:bold 6vh Impact,sans-serif;color:#d69f4c;cursor:pointer;text-shadow:3px 3px 0 #000}
 .c.done{color:transparent;cursor:default}
 #m{position:fixed;inset:0;background:#060ce9;display:none;flex-direction:column;align-items:center;justify-content:center;padding:8vw;box-sizing:border-box;text-align:center;cursor:pointer}
-#q{font-size:5.5vh;line-height:1.3;text-transform:uppercase;text-shadow:3px 3px 0 #000}
+#m.flash{animation:fl .18s 4 alternate}
+@keyframes fl{to{background:#e01010}}
+#clock{position:fixed;top:3vh;font:bold 12vh Impact,sans-serif;color:#d69f4c;text-shadow:4px 4px 0 #000}
+#clock.low{color:#ff4040}
+#q{font-size:5.5vh;line-height:1.3;text-transform:uppercase;text-shadow:3px 3px 0 #000;margin-top:8vh}
 #a{font-size:4.5vh;color:#d69f4c;margin-top:5vh;min-height:6vh;text-shadow:2px 2px 0 #000}
 #t{position:fixed;bottom:2vh;font:1.6vh monospace;opacity:.5}
 #f{position:fixed;right:8px;bottom:8px;font:12px monospace;opacity:.4;cursor:pointer;z-index:9}
 </style></head><body>
 <div id="g"></div>
-<div id="m"><div id="q"></div><div id="a"></div><div id="t">click for the answer, click again to go back</div></div>
+<div id="m"><div id="clock">30</div><div id="q"></div><div id="a"></div><div id="t">click to answer early, click again to go back</div></div>
 <div id="f" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">[ fullscreen ]</div>
 <script>
 var D=[
@@ -47,9 +51,17 @@ var D=[
 ["Take a dip in this to mean we've drifted, so reread Walt's own words","What is the Hotel Pool?"],
 ["All Groks Day falls on this unlucky date","What is Friday the 13th?"],
 ["DethPony takes her name from this establishment","What is Death Pony's Favorite Bakery?"]]]];
-var g=document.getElementById("g"),m=document.getElementById("m"),q=document.getElementById("q"),a=document.getElementById("a"),cur=null,st=0;
+var $=function(i){return document.getElementById(i)};
+var g=$("g"),m=$("m"),q=$("q"),a=$("a"),ck=$("clock"),cur=null,st=0,tm=null,left=30,ac=null;
+function buzz(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),v=ac.createGain();o.type="sawtooth";o.frequency.value=110;v.gain.value=.3;o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+.9);}catch(e){}
+m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash");}
+function stop(){if(tm){clearInterval(tm);tm=null;}}
+function reveal(){stop();a.textContent=m._a;st=2;}
 D.forEach(function(c){var h=document.createElement("div");h.className="h";h.textContent=c[0];g.appendChild(h);});
 for(var r=0;r<5;r++)D.forEach(function(c){var e=document.createElement("div");e.className="c";e.textContent="$"+(r+1)*200;var k=c[1][r];
-e.onclick=function(){if(e.classList.contains("done"))return;cur=e;q.textContent=k[0];a.textContent="";st=1;m.style.display="flex";m._a=k[1];};g.appendChild(e);});
-m.onclick=function(){if(st==1){a.textContent=m._a;st=2;}else{m.style.display="none";cur.classList.add("done");st=0;}};
+e.onclick=function(){if(e.classList.contains("done"))return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(x){}
+cur=e;q.textContent=k[0];a.textContent="";m._a=k[1];st=1;m.classList.remove("flash");m.style.display="flex";
+stop();left=30;ck.textContent=left;ck.className="";
+tm=setInterval(function(){left--;ck.textContent=left;if(left<=5)ck.className="low";if(left<=0){buzz();reveal();}},1000);};g.appendChild(e);});
+m.onclick=function(){if(st==1){reveal();}else if(st==2){stop();m.style.display="none";cur.classList.add("done");st=0;}};
 </script></body></html>
