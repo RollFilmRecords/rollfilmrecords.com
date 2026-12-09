@@ -10,11 +10,11 @@
 (function(){
 var PLAYS=3,all=[];for(var i=1;i<=19;i++)all.push("loops/r"+(i<10?"0":"")+i+".mp4");
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-var rest=all.filter(function(x){return x!=="loops/r01.mp4"&&x!=="loops/r04.mp4";});
-var queue=shuf(rest.slice());
+var LOCK=["loops/r01.mp4","loops/r05.mp4","loops/r09.mp4"];var rest=all.filter(function(x){return LOCK.indexOf(x)<0;});
+var queue=["loops/r09.mp4"].concat(shuf(rest.slice()));
 function next(last){if(!queue.length){queue=shuf(all.slice());if(queue[0]===last)queue.push(queue.shift());}return queue.shift();}
 var v=document.querySelectorAll("video"),cur=0,plays=0,shown="loops/r01.mp4";
-v[1].src="loops/r04.mp4";v[1].load();var pending="loops/r04.mp4";
+v[1].src="loops/r05.mp4";v[1].load();var pending="loops/r05.mp4";
 for(var k=0;k<2;k++){(function(el){el.muted=true;el.addEventListener("ended",function(){
   if(el!==v[cur])return;plays++;
   if(plays<PLAYS){el.currentTime=0;el.play();return;}
