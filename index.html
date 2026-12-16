@@ -12,36 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roll Film Records">
 <meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default}video{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;background:#000;pointer-events:none}#b{visibility:hidden}@media (orientation:landscape){video{object-fit:contain}}</style>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default}img{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:contain;background:#000;pointer-events:none}</style>
 </head><body>
-<video id="a" src="loops/greenbrier-1-patterns-apart.mp4" autoplay muted playsinline preload="auto"></video>
-<video id="b" src="loops/greenbrier-2-patterns-apart-myth-dreams.mp4" muted playsinline preload="auto"></video>
-<script>
-(function(){
-var V=[document.getElementById("a"),document.getElementById("b")],cur=0,sound=false;
-V[0].muted=true;V[1].muted=true;
-function play(v){var q=v.play();if(q&&q.catch)q.catch(function(){});return q;}
-function show(i){V[i].style.visibility="visible";V[1-i].style.visibility="hidden";}
-function advance(){
-var from=cur,to=1-cur,f=V[from],t=V[to];
-try{t.currentTime=0;}catch(e){}
-t.muted=!sound;
-var q=play(t);
-var done=false;
-function sw(){if(done)return;done=true;cur=to;show(to);f.pause();try{f.currentTime=0;}catch(e){}}
-if(q&&q.then){q.then(sw,sw);}else{sw();}
-}
-V[0].addEventListener("ended",function(){if(cur===0)advance();});
-V[1].addEventListener("ended",function(){if(cur===1)advance();});
-play(V[0]);
-var ev=["pointerdown","click","touchstart","keydown"];
-function start(){
-if(sound)return;
-sound=true;V[0].muted=false;V[1].muted=false;
-if(V[cur].paused)play(V[cur]);
-ev.forEach(function(e){document.removeEventListener(e,start,true);});
-}
-ev.forEach(function(e){document.addEventListener(e,start,true);});
-})();
-</script>
+<img src="loops/dp-noggincrush-turkey-days.png" alt="">
 </body></html>
