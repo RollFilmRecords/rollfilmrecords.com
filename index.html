@@ -16,10 +16,26 @@
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default}
 body{display:flex;align-items:center;justify-content:center}
+svg.fx{position:absolute;width:0;height:0;pointer-events:none}
 video{display:block;width:min(100vw,100vh,900px);width:min(100vw,100dvh,900px);max-height:100vh;max-height:100dvh;aspect-ratio:1170/1162;object-fit:contain;background:#000;pointer-events:none;transition:filter .4s ease}
-video.neg{filter:invert(1)}
+video.p1{filter:invert(1) grayscale(1) contrast(1.25)}
+video.p2{filter:invert(1)}
+video.p3{filter:url(#inv-blue)}
+video.p4{filter:url(#inv-beige)}
 </style>
 </head><body>
+<svg class="fx" aria-hidden="true">
+  <defs>
+    <!-- Sophia/Camille: light blue invert (#b8dcff -> R 0.722, G 0.863, B 1.000) -->
+    <filter id="inv-blue" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="-0.722 0 0 0 0.722  0 -0.863 0 0 0.863  0 0 -1 0 1  0 0 0 1 0"/>
+    </filter>
+    <!-- Sophia/Camille: warm beige invert (#e8d8be -> R 0.910, G 0.847, B 0.745) -->
+    <filter id="inv-beige" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="-0.910 0 0 0 0.910  0 -0.847 0 0 0.847  0 0 -0.745 0 0.745  0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
 <video src="loops/dp-gnome-dance-24s.mp4" autoplay muted loop playsinline preload="auto" poster="loops/dp-noggincrush-turkey-days.png"></video>
 <audio src="loops/dp-turkey-days-01-how-i-learned-magic.mp3" preload="auto"></audio>
 <script>
@@ -27,7 +43,8 @@ video.neg{filter:invert(1)}
 var p=v.play();if(p&&p.catch)p.catch(function(){});
 v.addEventListener("ended",function(){v.currentTime=0;v.play();});
 var a=document.querySelector("audio"),go=false,ev=["pointerdown","click","touchstart","keydown"];
-a.addEventListener("ended",function(){v.classList.toggle("neg");a.currentTime=0;var r=a.play();if(r&&r.catch)r.catch(function(){});});
+var states=["","p1","p2","p3","p4"],idx=0;
+a.addEventListener("ended",function(){idx=(idx+1)%states.length;v.className=states[idx];a.currentTime=0;var r=a.play();if(r&&r.catch)r.catch(function(){});});
 function start(){if(go)return;a.currentTime=0;var q=a.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}
 ev.forEach(function(e){document.addEventListener(e,start,true);});})();
 </script>
