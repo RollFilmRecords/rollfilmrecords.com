@@ -20,4 +20,13 @@ video{display:block;width:min(100vw,100vh,900px);width:min(100vw,100dvh,900px);m
 </style>
 </head><body>
 <video src="loops/dp-gnome-dance-24s.mp4" autoplay muted loop playsinline preload="auto" poster="loops/dp-noggincrush-turkey-days.png"></video>
+<audio src="loops/dp-turkey-days-01-how-i-learned-magic.mp3" loop preload="auto"></audio>
+<script>
+(function(){var v=document.querySelector("video");v.muted=true;
+var p=v.play();if(p&&p.catch)p.catch(function(){});
+v.addEventListener("ended",function(){v.currentTime=0;v.play();});
+var a=document.querySelector("audio"),go=false,ev=["pointerdown","click","touchstart","keydown"];
+function start(){if(go)return;a.currentTime=0;var q=a.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}
+ev.forEach(function(e){document.addEventListener(e,start,true);});})();
+</script>
 </body></html>
