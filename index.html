@@ -40,7 +40,8 @@ var p=v.play();if(p&&p.catch)p.catch(function(){});
 v.addEventListener("ended",function(){v.currentTime=0;v.play();});
 var a=document.querySelector("audio"),go=false,ev=["pointerdown","click","touchstart","keydown"];
 var states=["","p1","p2","p3","p4"],idx=0;
-a.addEventListener("ended",function(){idx=(idx+1)%states.length;v.className=states[idx];a.currentTime=0;var r=a.play();if(r&&r.catch)r.catch(function(){});});
+var tracks=["loops/dp-turkey-days-01-how-i-learned-magic.mp3","loops/dp-turkey-days-02-pockets-of-time.mp3","loops/dp-turkey-days-03-human-zoo.mp3","loops/dp-turkey-days-04-oceans-of-blood.mp3","loops/dp-turkey-days-05-everyone-i-know-are-ghosts.mp3","loops/dp-turkey-days-06-shes-beyond.mp3"],t=0;
+a.addEventListener("ended",function(){t=(t+1)%tracks.length;a.src=tracks[t];a.load();idx=(idx+1)%states.length;v.className=states[idx];var r=a.play();if(r&&r.catch)r.catch(function(){});});
 function start(){if(go)return;a.currentTime=0;var q=a.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}
 ev.forEach(function(e){document.addEventListener(e,start,true);});})();
 </script>
