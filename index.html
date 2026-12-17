@@ -21,7 +21,7 @@ video{display:block;width:min(100vw,100vh,900px);width:min(100vw,100dvh,900px);m
 video.p1{filter:invert(1) grayscale(1) contrast(1.25)}
 video.p2{filter:invert(1)}
 video.p3{filter:url(#inv-blue)}
-video.p4{filter:url(#inv-beige)}
+video.p4{filter:invert(1) sepia(1)}
 </style>
 </head><body>
 <svg class="fx" aria-hidden="true">
@@ -29,10 +29,6 @@ video.p4{filter:url(#inv-beige)}
     <!-- Sophia/Camille: light blue invert (#b8dcff -> R 0.722, G 0.863, B 1.000) -->
     <filter id="inv-blue" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="-0.722 0 0 0 0.722  0 -0.863 0 0 0.863  0 0 -1 0 1  0 0 0 1 0"/>
-    </filter>
-    <!-- Sophia/Camille: warm beige invert (#e8d8be -> R 0.910, G 0.847, B 0.745) -->
-    <filter id="inv-beige" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="-0.910 0 0 0 0.910  0 -0.847 0 0 0.847  0 0 -0.745 0 0.745  0 0 0 1 0"/>
     </filter>
   </defs>
 </svg>
