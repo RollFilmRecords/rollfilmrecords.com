@@ -15,33 +15,49 @@
 <link rel="preload" href="loops/dp-foosland-pos.mp4" as="video" type="video/mp4">
 <link rel="preload" href="loops/dp-foosland-neg.mp4" as="video" type="video/mp4">
 <style>
-html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default;color:#bbb;font-family:Helvetica,Arial,sans-serif}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-bottom:34px;box-sizing:border-box}
-.stage{position:relative;width:min(100vw,calc(100vh - 100px),900px);width:min(100vw,calc(100dvh - 100px),900px);aspect-ratio:1/1;background:#000;container-type:inline-size}
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden;cursor:default;color:#bbb;font-family:Helvetica,Arial,sans-serif}
+.bg{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;z-index:0;background:#000;pointer-events:none}
+.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:blur(28px) brightness(0.72);pointer-events:none}
+#bgpos{opacity:1;z-index:1}
+#bgneg{opacity:0;z-index:0}
+body.neg #bgpos{opacity:0}
+body.neg #bgneg{opacity:1}
+body.neg .bg{background:#fff}
+.stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,100vh);width:min(100vw,100dvh);height:min(100vw,100vh);height:min(100vw,100dvh);z-index:2;background:#000;container-type:inline-size}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none;transition:none}
 #pos{opacity:1;z-index:2}
 #neg{opacity:0;z-index:1}
 .stage.neg #pos{opacity:0}
 .stage.neg #neg{opacity:1}
 .stage.neg{background:#fff}
+#bc{position:absolute;left:53.80%;top:33.80%;width:22.78%;height:7.50%;z-index:6;display:block;background:transparent;border:0;outline:none;box-shadow:none;cursor:default;text-decoration:none;color:transparent;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
+#bc:hover,#bc:focus,#bc:active,#bc:focus-visible{outline:none;border:0;box-shadow:none;background:transparent}
 #lyrics{position:absolute;left:6%;right:6%;top:4.5%;z-index:5;pointer-events:none;text-align:center;font-family:"Courier New",Courier,"Nimbus Mono PS",monospace;font-size:2.5cqw;line-height:1.5;letter-spacing:.02em;color:rgba(38,58,66,.78)}
 .stage.neg #lyrics{color:rgba(217,197,189,.8)}
 #lyrics .ln{opacity:0;transition:opacity 1.6s ease}
 #lyrics .ln.on{opacity:1}
-audio{width:min(92vw,520px);height:36px}
+audio{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom));width:min(92vw,520px);height:36px;z-index:15}
 #horizon{position:fixed;left:0;right:0;bottom:0;height:30px;z-index:20;pointer-events:none;padding-bottom:env(safe-area-inset-bottom)}
-#horizon .line{position:absolute;left:0;right:0;bottom:20px;height:2px;background:#d8d8d8}
-#horizon .menu{position:absolute;left:14px;bottom:3px;font-family:"Courier New",Courier,monospace;font-size:11px;letter-spacing:.14em;color:#cfcfcf;white-space:nowrap}
+#horizon .line{position:absolute;left:0;right:0;bottom:20px;height:2px;background:#1b2a2e;box-shadow:0 0 3px rgba(255,255,255,.35)}
+#horizon .menu{position:absolute;left:14px;bottom:3px;font-family:"Courier New",Courier,monospace;font-size:11px;letter-spacing:.14em;color:#142226;text-shadow:0 0 3px rgba(255,255,255,.55),0 0 1px rgba(255,255,255,.6);white-space:nowrap}
+body.neg #horizon .line{background:#efe3df;box-shadow:0 0 3px rgba(0,0,0,.45)}
+body.neg #horizon .menu{color:#f1e8e4;text-shadow:0 0 3px rgba(0,0,0,.7),0 0 1px rgba(0,0,0,.7)}
 #horizon .menu span{opacity:0;transition:opacity .12s steps(2,end);margin-right:1.3em}
 #horizon .menu span.on{opacity:1}
-#datestamp{position:fixed;right:12px;bottom:26px;z-index:21;pointer-events:none;font-family:"Courier New",Courier,monospace;font-size:8px;letter-spacing:.08em;color:#c8c8c8;opacity:0;transition:opacity .6s ease;padding-bottom:env(safe-area-inset-bottom)}
-#datestamp.on{opacity:.85}
+#datestamp{position:fixed;right:12px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:21;pointer-events:none;font-family:"Courier New",Courier,monospace;font-size:8px;letter-spacing:.08em;color:#142226;text-shadow:0 0 3px rgba(255,255,255,.55);opacity:0;transition:opacity .6s ease}
+body.neg #datestamp{color:#f1e8e4;text-shadow:0 0 3px rgba(0,0,0,.7)}
+#datestamp.on{opacity:.9}
 </style>
 </head><body>
+<div class="bg" id="bg" aria-hidden="true">
+<video id="bgpos" src="loops/dp-foosland-pos.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+<video id="bgneg" src="loops/dp-foosland-neg.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+</div>
 <div class="stage" id="stage">
 <video id="pos" src="loops/dp-foosland-pos.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
 <video id="neg" src="loops/dp-foosland-neg.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
 <div id="lyrics" aria-hidden="false"></div>
+<a id="bc" href="https://icarussyndrome.bandcamp.com/album/foosland" target="_blank" rel="noopener noreferrer" aria-label="Foosland" draggable="false"></a>
 </div>
 <audio id="a" src="loops/dp-foosland-innerweaved-bad-gravity.mp3" controls preload="auto"></audio>
 <div id="horizon" aria-label="Roll Film Records"><div class="line"></div><div class="menu" id="menu"></div></div>
@@ -51,7 +67,9 @@ audio{width:min(92vw,520px);height:36px}
 var SIDE_A_END=300.0;
 var stage=document.getElementById("stage");
 var pos=document.getElementById("pos"),neg=document.getElementById("neg");
+var bgpos=document.getElementById("bgpos"),bgneg=document.getElementById("bgneg");
 var a=document.getElementById("a");
+var bc=document.getElementById("bc");
 var lyricsEl=document.getElementById("lyrics");
 var menuEl=document.getElementById("menu");
 var stamp=document.getElementById("datestamp");
@@ -68,8 +86,17 @@ var STAMP_AT=505,STAMP_LEN=2.5;
 LYRICS.forEach(function(L){var d=document.createElement("div");d.className="ln";d.textContent=L[1];lyricsEl.appendChild(d);});
 MENU.forEach(function(M){var s=document.createElement("span");s.textContent=M[1];menuEl.appendChild(s);});
 
-[pos,neg].forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
+[pos,neg,bgpos,bgneg].forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
 v.addEventListener("ended",function(){v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});});});
+/* keep the blurred backdrop in step with the sharp centre loop */
+setInterval(function(){
+[[pos,bgpos],[neg,bgneg]].forEach(function(pair){
+var m=pair[0],b=pair[1];
+if(m.paused){var q=m.play();if(q&&q.catch)q.catch(function(){});}
+if(b.paused){var r=b.play();if(r&&r.catch)r.catch(function(){});}
+if(Math.abs((m.currentTime||0)-(b.currentTime||0))>0.12){try{b.currentTime=m.currentTime;}catch(e){}}
+});
+},500);
 
 /* shutter click, synthesized */
 var actx=null,noiseBuf=null;
@@ -89,29 +116,39 @@ function shutter(){var c=audioCtx();if(!c)return;var t=c.currentTime+0.005;click
 var shownMenu=0;
 function sync(){
 var t=a.currentTime||0;
-stage.classList.toggle("neg",t>=SIDE_A_END);
+var isNeg=t>=SIDE_A_END;
+stage.classList.toggle("neg",isNeg);
+document.body.classList.toggle("neg",isNeg);
 var lns=lyricsEl.children;
 for(var i=0;i<LYRICS.length;i++){lns[i].classList.toggle("on",t>=LYRICS[i][0]&&t<SIDE_A_END);}
 var want=0;for(var j=0;j<MENU.length;j++){if(t>=MENU[j][0])want=j+1;}
 if(!a.paused&&want>shownMenu&&audioCtx())shutter();
 shownMenu=want;
 var sp=menuEl.children;for(var k=0;k<MENU.length;k++){sp[k].classList.toggle("on",k<want);}
-var d=a.duration;var at=STAMP_AT;
-stamp.classList.toggle("on",t>=at&&t<at+STAMP_LEN);
+stamp.classList.toggle("on",t>=STAMP_AT&&t<STAMP_AT+STAMP_LEN);
 }
 ["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){a.addEventListener(e,sync);});
 setInterval(sync,150);
 
+function inHotspot(ev){
+var t=ev&&ev.target;
+if(t&&(t===bc||bc.contains(t)))return true;
+if(ev&&typeof ev.clientX==="number"&&(ev.clientX||ev.clientY)){var r=bc.getBoundingClientRect();
+if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)return true;}
+return false;}
+["pointerdown","touchstart","mousedown","click"].forEach(function(e){bc.addEventListener(e,function(ev){ev.stopPropagation();});});
+
 var started=false,last=0;
 function toggle(ev){
 if(ev&&ev.target&&(ev.target===a||a.contains(ev.target)))return;
+if(inHotspot(ev))return;
 var now=Date.now();if(now-last<350)return;last=now;
 audioCtx();
 if(!started&&a.paused){var q=a.play();if(q&&q.then){q.then(function(){started=true;}).catch(function(){});}else{started=true;}return;}
 if(a.paused){var r=a.play();if(r&&r.catch)r.catch(function(){});}else{a.pause();}
 }
 ["pointerdown","touchstart","click"].forEach(function(e){document.addEventListener(e,toggle,true);});
-document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();toggle(ev);}},true);
+document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===bc)return;ev.preventDefault();toggle(ev);}},true);
 })();
 </script>
 </body></html>
