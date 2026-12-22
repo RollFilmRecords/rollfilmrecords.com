@@ -1,0 +1,16 @@
+{
+ "_comment": "DethPony daytime analog bed. Drop daytime-bed.mp3 (or .ogg/.wav) into assets/audio/ and set \"file\" to its name (or a list of names in preference order). file: null = look through candidates; if none exist the viewer plays a very quiet synthesized daylight-air placeholder and never requests a missing file.",
+ "file": null,
+ "candidates": [
+  "daytime-bed.mp3",
+  "daytime-bed.ogg",
+  "daytime-bed.wav",
+  "daytime-master-bed.mp3",
+  "../../audio/daytime-master-bed.mp3",
+  "../../audio/daytime-master-bed.ogg"
+ ],
+ "loop": true,
+ "gain": 0.55,
+ "fade_seconds": 1.6,
+ "credit": "DethPony"
+}

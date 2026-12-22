@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Daylight Working Falbonia · Intaglio Globe</title>
+<style>
+  :root{--bg:#0b1220;--panel:#101a2cf0;--line:#2a3c5c;--amber:#f2b04a;--amber2:#ffd58a;--teal:#4fd1c5;--ink:#e8e2d2;--dim:#9aa7bd;
+        --paper:#efe4cc;--plate:#1a1612;--brass:#d4a24a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+  body.globe-mode{background:
+      radial-gradient(1200px 800px at 50% 40%, #f3ead6 0%, #e4d3b0 42%, #cbb892 100%);}
+  #gl,#globe{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #gl{cursor:grab;z-index:1}
+  #globe{cursor:grab;z-index:3;background:transparent}
+  #gl.drag,#globe.drag{cursor:grabbing}
+  body.town-mode #globe, body.town-mode #globeChrome{display:none !important}
+  body.globe-mode #gl{pointer-events:none}
+  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+  .lbl{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:2px 7px;border-radius:3px;font-size:12px;letter-spacing:.04em;
+       background:#0b1220cc;border:1px solid #f2b04a88;color:var(--amber2);text-shadow:0 0 6px #000;transition:opacity .25s}
+  .lbl.street{border-color:#ffd58a;background:#1a1206dd;color:#ffe6b3;box-shadow:0 0 12px #f2b04a66;font-size:13px}
+  .lbl.peak{border-color:#d9c27a;color:#fff1b8}
+  .lbl.den{border-color:#4fd1c566;color:#b8f0ea;font-size:11px}
+  .lbl.under{border-color:#4fd1c5aa;color:#8ff5ea;background:#041a1ccc}
+  #top{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 14px;pointer-events:none;
+       background:linear-gradient(#0b1220ee,#0b122000);z-index:6}
+  body.globe-mode #top{background:linear-gradient(#efe4ccee,#efe4cc00)}
+  #top>*{pointer-events:auto}
+  h1{font-size:16px;margin:0 8px 0 0;letter-spacing:.12em;color:var(--amber2);font-weight:600;white-space:nowrap}
+  body.globe-mode h1{color:#5a3d16}
+  h1 small{display:block;font-size:10px;color:var(--dim);letter-spacing:.18em;font-weight:400}
+  body.globe-mode h1 small{color:#7a6240}
+  .btn{background:#14223a;border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer;font:inherit;font-size:12.5px;letter-spacing:.04em}
+  body.globe-mode .btn{background:#f7efdccc;border-color:#b08948;color:#4a3414}
+  .btn:hover{border-color:var(--amber);color:var(--amber2)}
+  .btn.primary{background:#3a2a10;border-color:var(--amber);color:var(--amber2);box-shadow:0 0 14px #f2b04a33}
+  body.globe-mode .btn.primary{background:#6b4a14;border-color:#c9963a;color:#fff4df}
+  .btn.on{background:#0e3333;border-color:var(--teal);color:#a8fff5}
+  #jump{display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:flex-start}
+  .chip{background:#0f1a2dcc;border:1px solid #334a6e;color:#cfd8e6;padding:4px 9px;border-radius:999px;cursor:pointer;font:inherit;font-size:11.5px}
+  .chip:hover{border-color:var(--amber);color:var(--amber2)}
+  #hud{position:fixed;left:14px;bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:11.5px;color:var(--dim);max-width:440px;z-index:4}
+  #hud b{color:var(--amber2);font-weight:600}
+  #mode{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12px;letter-spacing:.14em;color:var(--amber2);z-index:4}
+  #compass{position:fixed;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--panel);border:1px solid var(--line);z-index:4}
+  #drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:#0d1628f7;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s cubic-bezier(.4,0,.2,1);overflow:auto;padding:18px 18px 30px;z-index:8}
+  #drawer.open{transform:none}
+  #drawer h2{margin:0 30px 4px 0;font-size:17px;color:var(--amber2)}
+  #drawer .sub{color:var(--dim);font-size:11.5px;letter-spacing:.08em;margin-bottom:12px}
+  #drawer table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 14px}
+  #drawer td{border-bottom:1px solid #1e2d47;padding:4px 6px;vertical-align:top}
+  #drawer td:first-child{color:var(--dim);width:92px}
+  #drawer h3{font-size:12px;letter-spacing:.14em;color:var(--teal);margin:16px 0 6px}
+  #drawer img{width:100%;border:1px solid var(--line);border-radius:4px;margin:4px 0 6px;background:#000;cursor:zoom-in}
+  #drawer a{color:var(--amber2)}
+  #close{position:absolute;top:12px;right:12px}
+  #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#1a1206ee;border:1px solid var(--amber);color:var(--amber2);padding:6px 14px;border-radius:4px;opacity:0;transition:opacity .3s;pointer-events:none;font-size:12.5px;z-index:9}
+  #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0b1220;color:#f2b04a;padding:30px;text-align:center;z-index:20}
+  #audioVol{width:88px;accent-color:var(--amber);vertical-align:middle}
+  #globeChrome{position:fixed;inset:0;pointer-events:none;z-index:4}
+  #globeCaption{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);color:#5a3d16;letter-spacing:.16em;font-size:11px;text-align:center;
+       text-shadow:0 1px 0 #fff6;max-width:90vw;background:#f4ead2d9;padding:4px 10px;border-radius:4px}
+  #globeHint{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);color:#6d5430;font-size:12px;text-align:center;max-width:92vw;
+       background:#f4ead2d9;padding:4px 10px;border-radius:4px}
+  #globeDiveBtn{pointer-events:auto;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-height:44px;padding:10px 18px}
+  #globeCompass{position:absolute;right:18px;bottom:18px;width:86px;height:86px;border-radius:50%;
+       border:1.5px solid #8a6730;background:radial-gradient(circle at 50% 45%, #f7efdc, #e2d0aa);
+       box-shadow:inset 0 0 0 4px #f4ead2, 0 2px 10px #0003;color:#5a3d16;font-size:10px;letter-spacing:.12em}
+  #globeCompass span{position:absolute;font-weight:700}
+  #globeCompass .n{top:6px;left:50%;transform:translateX(-50%);color:#8a3a22}
+  #globeCompass .s{bottom:6px;left:50%;transform:translateX(-50%)}
+  #globeCompass .e{right:8px;top:50%;transform:translateY(-50%)}
+  #globeCompass .w{left:8px;top:50%;transform:translateY(-50%)}
+  #globeCompass i{position:absolute;left:50%;top:50%;width:2px;height:28px;background:#8a3a22;transform:translate(-50%,-90%);transform-origin:50% 90%}
+  .globeMark,.globePin{position:absolute;transform:translate(-50%,-100%);display:none;align-items:center;gap:6px;pointer-events:auto;cursor:pointer;
+       white-space:nowrap;font:inherit}
+  .globePin{background:#3a2a10ee;border:1.5px solid #f0c36a;color:#fff1d0;border-radius:999px;padding:5px 11px 5px 8px;
+       box-shadow:0 0 18px #f0b955aa, 0 0 4px #fff6;animation:pinPulse 2.1s ease-in-out infinite;z-index:5}
+  .globePin .dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #ffe7a8, #d4922a 55%, #8a5a12);
+       box-shadow:0 0 10px #f0b955}
+  .globeMark{background:#f7efdccc;border:1px solid #8a6730;color:#4a3414;border-radius:999px;padding:3px 8px;font-size:11px;pointer-events:none}
+  @keyframes pinPulse{0%,100%{box-shadow:0 0 12px #f0b95588}50%{box-shadow:0 0 26px #ffd27add}}
+  @media (max-width:900px){#jump{display:none}#hud{max-width:60vw}}
+  @media (max-width:430px){
+    #top{padding:8px 8px 6px;gap:6px}
+    h1{font-size:12px;letter-spacing:.08em;margin:0}
+    h1 small{display:none}
+    .btn{padding:8px 9px;font-size:11.5px;min-height:40px}
+    #audioVol{width:64px}
+    #hud{left:8px;right:8px;bottom:58px;max-width:none;font-size:10.5px;padding:7px 9px}
+    #mode{bottom:10px;font-size:10px;padding:5px 10px;letter-spacing:.08em;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #compass{width:44px;height:44px;right:8px;bottom:8px}
+    #globeCaption{bottom:118px;font-size:10px;letter-spacing:.08em;max-width:86vw}
+    #globeHint{bottom:86px;font-size:11px;padding:4px 8px;max-width:86vw}
+    #globeDiveBtn{bottom:18px;width:min(280px,86vw)}
+    #globeCompass{width:58px;height:58px;right:10px;bottom:128px}
+    #toast{top:92px;max-width:90vw;text-align:center}
+    .portalMark{font-size:11px;padding:6px 10px 6px 7px;max-width:78vw}
+    .portalMark .ptxt{overflow:hidden;text-overflow:ellipsis}
+  }
+  #labels{pointer-events:none}
+  .portalMark{position:absolute;transform:translate(-50%,-100%);display:none;align-items:center;gap:7px;pointer-events:auto;cursor:pointer;
+       background:#1b0f33e6;border:1.5px solid #b79cff;color:#efe6ff;border-radius:999px;padding:5px 12px 5px 8px;font:inherit;font-size:12px;letter-spacing:.03em;
+       box-shadow:0 0 18px #9b6cffaa, 0 0 4px #fff6;animation:portalPulse 2.2s ease-in-out infinite;white-space:nowrap;z-index:3}
+  .portalMark:hover{background:#2c1a52f2;border-color:#e0d2ff}
+  .portalMark .pring{width:13px;height:13px;border-radius:50%;border:2.5px solid #c9b4ff;box-shadow:0 0 10px #b79cff, inset 0 0 6px #b79cff}
+  .portalMark.lobby{background:#2a1c0ae6;border-color:#f0b955;color:#fff1d6;box-shadow:0 0 18px #f0b955aa, 0 0 4px #fff6;animation-name:portalPulseLobby}
+  .portalMark.lobby:hover{background:#3d2a10f2;border-color:#ffe0a0}
+  .portalMark.lobby .pring{border-color:#ffd27a;box-shadow:0 0 10px #f0b955, inset 0 0 6px #a9d8f0}
+  @keyframes portalPulseLobby{0%,100%{box-shadow:0 0 12px #f0b95588,0 0 3px #fff4}50%{box-shadow:0 0 26px #ffd27add,0 0 6px #fff8}}
+  #drawer .portalCard.lobby{border-color:#c9943a;background:#22180bee;box-shadow:0 0 16px #f0b95533}
+  #drawer .portalCard.lobby a.portalBtn{background:#6b4a14;border-color:#f0b955;color:#fff4df;box-shadow:0 0 14px #f0b95566}
+  #drawer .portalCard.lobby a.portalBtn:hover{background:#855d1c}
+  @keyframes portalPulse{0%,100%{box-shadow:0 0 12px #9b6cff88,0 0 3px #fff4}50%{box-shadow:0 0 26px #b79cffdd,0 0 6px #fff8}}
+  #plaqueBanner{position:fixed;left:50%;transform:translate(-50%,12px);bottom:58px;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;
+       background:#f4ead2f2;border:2px solid #7a5a2a;border-radius:4px;padding:7px 16px;color:#2b2114;font-size:13px;display:flex;gap:12px;align-items:baseline;
+       box-shadow:0 3px 14px #0008, inset 0 0 0 1px #c9a86a;max-width:min(760px,80vw);z-index:4}
+  #plaqueBanner.show{opacity:1;transform:translate(-50%,0)}
+  #plaqueBanner b{color:#6b3a2a;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+  #plaqueBanner small{color:#7a6a52;font-size:10px;letter-spacing:.08em;white-space:nowrap}
+  #drawer .plaque{margin:2px 0 12px;background:#f4ead2;border:1.5px solid #7a5a2a;border-radius:3px;padding:7px 10px;color:#2b2114;font-size:12.5px;box-shadow:inset 0 0 0 1px #c9a86a}
+  #drawer .plaque .pmark{color:#b8963e}
+  #drawer .plaque small{display:block;margin-top:3px;color:#7a6a52;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+  #drawer .portalCard{margin:12px 0;padding:10px 12px;border:1px solid #7d5fd3;border-radius:6px;background:#170f2bee;box-shadow:0 0 16px #9b6cff33}
+  #drawer .portalCard .plaque{margin:6px 0 10px}
+  #drawer a.portalBtn{display:block;text-align:center;padding:10px 12px;border-radius:5px;background:#3a2470;border:1.5px solid #b79cff;color:#f3ecff;text-decoration:none;
+       font-weight:600;letter-spacing:.04em;box-shadow:0 0 14px #9b6cff66}
+  #drawer a.portalBtn:hover{background:#4d3190}
+  #drawer .portalLbl{margin-top:6px;text-align:center}
+</style>
+</head>
+<body class="globe-mode">
+<canvas id="gl"></canvas>
+<canvas id="globe"></canvas>
+<div id="globeChrome">
+  <div id="globeCaption">Falbonia Topographic Globe · Intaglio Plate Print</div>
+  <div id="globeHint">Drag to spin · pinch or scroll to zoom · tap the brass pin to dive</div>
+  <button class="btn primary" id="globeDiveBtn">Dive into Falbonia ↓</button>
+  <div id="globeCompass" aria-hidden="true"><span class="n">N</span><span class="s">S</span><span class="e">E</span><span class="w">W</span><i></i></div>
+  <button class="globePin" id="globePin" type="button"><span class="dot"></span><span>Falbonia</span></button>
+  <div class="globeMark" data-globe-mark="claudaria">Claudaria</div>
+  <div class="globeMark" data-globe-mark="harbor">Harbor</div>
+  <div class="globeMark" data-globe-mark="fields">Fields</div>
+</div>
+<div id="labels"></div>
+<div id="top">
+  <h1>DAYLIGHT FALBONIA<small>INTAGLIO GLOBE · STAGE THREE TOWN · 30×40</small></h1>
+  <button class="btn" id="globeBtn">◉ Globe</button>
+  <button class="btn primary" id="diveBtn">▼ Dive to Street</button>
+  <button class="btn" id="tourBtn">▶ Guided Tour</button>
+  <button class="btn" id="xrayBtn">◫ Sub-Deck X-Ray</button>
+  <div id="jump"></div>
+</div>
+<div id="hud"></div>
+<div id="mode">AERIAL ORBIT</div>
+<canvas id="compass" width="128" height="128"></canvas>
+<aside id="drawer"><button class="btn" id="close">✕</button><div id="drawerBody"></div></aside>
+<div id="toast"></div>
+<div id="err"></div>
+<script src="falbonia-data.js"></script>
+<!-- DethPony daytime soundscape: ES module, loaded only over http(s); file:// blocks module scripts (CORS), so the single-bed player is used there -->
+<script>if(location.protocol!=="file:"){var dp=document.createElement("script");dp.type="module";dp.src="audio/daytime-soundscape.js";document.head.appendChild(dp);}</script>
+<script src="falbonia-street-view.js"></script>
+<script src="falbonia-globe.js"></script>
+</body>
+</html>

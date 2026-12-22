@@ -1,0 +1,12 @@
+{
+ "auto_crop": true,
+ "source": "levendredi-gallery/structure-interiors/harry-tuttle-solar-station/solar-station-unfolded-walls.png",
+ "box_px": [
+  620,
+  112,
+  1181,
+  733
+ ],
+ "md5": "e0f7b485a4434f536847e9eeff13d78c",
+ "note": "Replace this PNG with hand art and it will never be overwritten by build_data.py."
+}

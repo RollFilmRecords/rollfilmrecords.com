@@ -1,0 +1,93 @@
+{
+  "_comment": "Generated-style manifest of UV facade slots for Falbonia Street View (Daylight Working Falbonia). Drop PNGs into assets/facades/<ANCHOR_ID>/ and run: python3 build_data.py",
+  "convention": {
+    "per_wall": "assets/facades/<ANCHOR_ID>/{north,south,east,west}.png",
+    "fallback": "assets/facades/<ANCHOR_ID>/facade.png is used for any wall without its own PNG",
+    "courtyard": "Hotel Intaglio courtyard-facing inner walls: courtyard-{north,south,east,west}.png (falls back to the outer wall)",
+    "uv": "0..1, u left->right as seen from OUTSIDE the wall, v=0 at top of image = top of wall; image bottom = grade Z 0",
+    "sampling": "CLAMP_TO_EDGE, LINEAR, warm daylight directional shading",
+    "scale": "256 px per datum block recommended; aspect = face width in blocks : wall height in blocks",
+    "guardrails": "zero real people/faces; stay inside locked footprints and +4 cap (+8 bookend peaks)"
+  },
+  "slots": {
+    "ANCHOR_HOTEL_INTAGLIO": {
+      "walls": [
+        "north",
+        "south",
+        "east",
+        "west",
+        "courtyard-north",
+        "courtyard-south",
+        "courtyard-east",
+        "courtyard-west"
+      ],
+      "artist": "Salvador Klee",
+      "wall_top": "+3.65 wings (roof cap to +4); art drawn 6x4 / 8x4"
+    },
+    "ANCHOR_GROKSONIAN_FACTORY": {
+      "walls": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ],
+      "artist": "THE MAXX (slot-ready); Salvador Klee alternate set in alternates-salvador-klee/",
+      "wall_top": "+4.0 (sawtooth crown drawn in the plate)"
+    },
+    "ANCHOR_SOLAR_STATION": {
+      "walls": [
+        "north",
+        "east",
+        "west",
+        "facade(=north, used for south)"
+      ],
+      "artist": "auto-crop from Tuttle's solar-station-unfolded-walls.png",
+      "wall_top": "+1.25"
+    },
+    "ANCHOR_SOLARIUM": {
+      "walls": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ],
+      "artist": "Salvador Klee",
+      "wall_top": "+5.8 dome spring (matches massing: box to top-2.2 = 5.8, dome above to +8)"
+    },
+    "ANCHOR_NEBULOUS_WAFER": {
+      "walls": [
+        "facade (all 4 walls)"
+      ],
+      "artist": "Salvador Klee",
+      "wall_top": "+3.7 (cornice to +4); art drawn 7x4"
+    },
+    "ANCHOR_LEVENDREDI_GALLERY": {
+      "walls": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ],
+      "artist": "Salvador Klee",
+      "wall_top": "+2.1 under sawtooth (matches massing: box to top-0.9 = 2.1, sawtooth to +3)"
+    },
+    "ANCHOR_TRAVELLERS_MOTEL": {
+      "walls": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ],
+      "artist": "THE MAXX",
+      "wall_top": "+1.8"
+    },
+    "ANCHOR_SHATNERZ": {
+      "walls": [],
+      "artist": "open slot (General Store Shatnerz; datum ID is ANCHOR_SHATNERZ)"
+    },
+    "ANCHOR_MOUNT_FALBO": {
+      "walls": [],
+      "artist": "open slot"
+    }
+  }
+}

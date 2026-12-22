@@ -1,0 +1,26 @@
+{
+  "_comment": "Bartleby's short-signage plaque slots for Falbonia Street View. Rule: max_words per plaque. build_data.py loads this, warns + truncates anything over max_words, and embeds it in falbonia-data.js. Keys are datum IDs (MASTER-DATUM-TABLE.csv) or portal/street IDs (PORTAL_DEEP_END, PORTAL_CONCEPT_B, SORTIE_AVE, POOL_WALK, CLAUDARIA_BRIDGE, ROOM_0_LE_SORTIE). status: 'final' or 'draft — awaiting Bartleby'.",
+  "max_words": 10,
+  "plaques": {
+    "ANCHOR_HOTEL_INTAGLIO":       {"text": "Hotel Intaglio: dead center, four blocks tall, compasses agree.", "status": "final", "author": "Bartleby Brautigan"},
+    "PORTAL_DEEP_END":             {"text": "Recursive Pool: dip a toe, or drop two strata.", "status": "final", "author": "Bartleby Brautigan", "alias_of": "RECURSIVE_POOL"},
+    "ANCHOR_GROKSONIAN_FACTORY":   {"text": "Groksonian and Factory: tape crypt below, pointer museum above.", "status": "final", "author": "Bartleby Brautigan"},
+    "PORTAL_CONCEPT_B":            {"text": "Column 25 Footbridge: open water below, lavender Claudaria ahead.", "status": "final", "author": "Bartleby Brautigan", "alias_of": "CLAUDARIA_BRIDGE"},
+    "ANCHOR_SOLARIUM":             {"text": "The Solarium: eight blocks east, copper dome catching daylight.", "status": "final", "author": "Bartleby Brautigan"},
+    "ANCHOR_MOUNT_FALBO":          {"text": "Mount Falbo: eight blocks west, summit beacon holding gold.", "status": "final", "author": "Bartleby Brautigan"},
+
+    "ANCHOR_SOLAR_STATION":        {"text": "Solar Station: three panels feeding the north-rim pier.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_NEBULOUS_WAFER":       {"text": "Nebulous Wafer: downtown bar, drinks on the house.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_LEVENDREDI_GALLERY":   {"text": "Levendredi! Gallery: four rooms in one loop.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_TRAVELLERS_MOTEL":     {"text": "Travellers Motel: low rooms by the west rim.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_SHATNERZ":             {"text": "General Store Shatnerz: counter on Sortie Ave.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_ROOM_0":               {"text": "Room 0 · Le Sortie: step in, or step out.", "status": "draft — awaiting Bartleby"},
+    "ROOM_0_LE_SORTIE":            {"text": "Room 0 · Le Sortie: step in, or step out.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_CLOSETS":              {"text": "Closets tape vault: cedar drawers under the Groksonian.", "status": "draft — awaiting Bartleby"},
+    "ANCHOR_CLAUDARIA":            {"text": "Claudaria: woven lavender across the water.", "status": "draft — awaiting Bartleby"},
+    "SORTIE_AVE":                  {"text": "Sortie Avenue: from Room 0 to the harbour.", "status": "draft — awaiting Bartleby"},
+    "POOL_WALK":                   {"text": "Pool Walk: the north–south spine past Intaglio.", "status": "draft — awaiting Bartleby"},
+    "CLAUDARIA_BRIDGE":            {"text": "Column 25 Footbridge: open water below, lavender Claudaria ahead.", "status": "final", "author": "Bartleby Brautigan", "alias_of": "PORTAL_CONCEPT_B"},
+    "RECURSIVE_POOL":              {"text": "Recursive Pool: dip a toe, or drop two strata.", "status": "final", "author": "Bartleby Brautigan", "alias_of": "PORTAL_DEEP_END"}
+  }
+}
