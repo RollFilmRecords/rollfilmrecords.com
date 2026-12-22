@@ -1089,7 +1089,16 @@ function plaqueFor(id){ return PLAQUES[id]||null; }
 function plaqueHTML(id){ const q=plaqueFor(id); if(!q) return '';
   const fin=/^final/i.test(q.status||'');
   return '<div class="plaque'+(fin?' final':'')+'"><span class="pmark">▮</span> '+esc(q.text)+' <small>'+esc(fin?(q.author||'Bartleby Brautigan'):(q.status||'draft — awaiting Bartleby'))+'</small></div>'; }
-const plaqueBanner=document.createElement('div'); plaqueBanner.id='plaqueBanner'; document.body.appendChild(plaqueBanner);
+const plaqueBanner=document.createElement('div'); plaqueBanner.id='plaqueBanner'; plaqueBanner.setAttribute('role','button'); plaqueBanner.setAttribute('tabindex','0'); plaqueBanner.title='Hide plaque'; document.body.appendChild(plaqueBanner);
+let plaqueDismissed=null;
+function hidePlaqueBanner(){
+  plaqueDismissed=DL.plaque||plaqueDismissed;
+  plaqueBanner.classList.remove('show');
+  plaqueBanner.setAttribute('aria-hidden','true');
+  document.body.classList.remove('plaque-open');
+}
+plaqueBanner.addEventListener('click', hidePlaqueBanner);
+plaqueBanner.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); hidePlaqueBanner(); } });
 const plaqueAnchors=anchors.filter(a=>PLAQUES[a.id]);
 function nearPlaque(){
   if(streetBlend<0.5 || cam.mode==='aerial') return null;   // aerial / reset view never shows a street plaque
@@ -1113,16 +1122,25 @@ function nearPlaque(){
 function updatePlaqueBanner(){
   const n=nearPlaque(); DL.plaque=n?n.id:null;
   if(!n){ // Pass 1: leaving a stop / open space / aerial / reset: hide AND clear, so no stale stop text lingers
+    plaqueDismissed=null;
     plaqueBanner.classList.remove('show');
     if(plaqueBanner.innerHTML!=='') plaqueBanner.innerHTML='';
     plaqueBanner.setAttribute('aria-hidden','true');
+    document.body.classList.remove('plaque-open');
+    return; }
+  if(plaqueDismissed===n.id){
+    plaqueBanner.classList.remove('show');
+    plaqueBanner.setAttribute('aria-hidden','true');
+    document.body.classList.remove('plaque-open');
     return; }
   plaqueBanner.removeAttribute('aria-hidden');
   const fin=/^final/i.test(n.q.status||'');
   let html='<b>'+esc(n.title)+'</b><span>'+esc(n.q.text)+'</span><small>'+esc(fin?(n.q.author||'Bartleby Brautigan'):(n.q.status||'draft — awaiting Bartleby'))+'</small>';
   if(n.q.text.toLowerCase().startsWith(n.title.toLowerCase().split(' · ')[0])) html='<span>'+esc(n.q.text)+'</span><small>'+esc(fin?(n.q.author||'Bartleby Brautigan'):(n.q.status||'draft — awaiting Bartleby'))+'</small>';
+  html+='<button type="button" class="plaqueClose" aria-label="Hide plaque">×</button>';
   if(plaqueBanner.innerHTML!==html) plaqueBanner.innerHTML=html;
   plaqueBanner.classList.add('show');
+  document.body.classList.add('plaque-open');
 }
 
 /* ---------- 4. DethPony Web Audio hook ---------- */
