@@ -18,6 +18,7 @@
   #globe{cursor:grab;z-index:3;background:transparent}
   #gl.drag,#globe.drag{cursor:grabbing}
   body.town-mode #globe, body.town-mode #globeChrome{display:none !important}
+  body.town-mode #gl{opacity:1;pointer-events:auto}
   body.globe-mode #gl{pointer-events:none}
   #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
   .lbl{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:2px 7px;border-radius:3px;font-size:12px;letter-spacing:.04em;
@@ -134,6 +135,18 @@
 </style>
 </head>
 <body class="globe-mode">
+<script>
+(function(){
+  try{
+    var hash=String(location.hash||"").replace(/^#/,"").split(/[?&]/)[0].toLowerCase();
+    var view=new URLSearchParams(location.search).get("view");
+    if(hash==="town"||String(view||"").toLowerCase()==="town"){
+      document.body.classList.remove("globe-mode");
+      document.body.classList.add("town-mode");
+    }
+  }catch(_){}
+})();
+</script>
 <canvas id="gl"></canvas>
 <canvas id="globe"></canvas>
 <div id="globeChrome">
