@@ -7,154 +7,97 @@
 <meta property="og:title" content="Roll Film Records">
 <meta property="og:description" content="Roll Film Records">
 <meta property="og:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
-<meta property="og:image:width" content="931">
-<meta property="og:image:height" content="931">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roll Film Records">
 <meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
-<link rel="preload" href="loops/ernest-loop-A-still-glass.mp4" as="video" type="video/mp4">
 <style>
-:root{--ink:rgba(214,226,224,.62);--dim:rgba(214,226,224,.38);--hi:rgba(236,244,240,.95)}
-html,body{margin:0;width:100%;height:100%;background:#0a0d0f;overflow:hidden;cursor:default;color:var(--ink)}
-.wrap{position:fixed;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#0a0d0f}
-.stage{position:relative;width:min(100vh,100vw);height:min(100vh,100vw);width:min(100dvh,100vw);height:min(100dvh,100vw);background:#000;overflow:hidden}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none;transition:opacity 1.2s ease}
-#still{opacity:1;z-index:2}
-#map{opacity:0;z-index:1}
-.stage.map #still{opacity:0}
-.stage.map #map{opacity:1}
-.stage.neg video{filter:invert(1)}
-.hot{position:absolute;right:0;bottom:0;width:16%;height:16%;z-index:6;display:block;background:transparent;border:0;outline:none;box-shadow:none;padding:0;margin:0;cursor:default;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-appearance:none;appearance:none}
-.hot:hover,.hot:focus,.hot:active,.hot:focus-visible{outline:none;border:0;box-shadow:none;background:transparent}
-.notes{font-family:"Courier New",Courier,"Nimbus Mono PS",monospace;font-size:clamp(9px,1.05vw,13px);line-height:1.55;letter-spacing:.06em;padding:0 clamp(10px,2.2vw,40px);box-sizing:border-box;min-width:0}
-.left{text-align:right;justify-self:end;width:100%}
-.right{text-align:left;justify-self:start;width:100%}
-.artist{color:var(--dim);text-transform:lowercase}
-.album{color:var(--ink);margin-bottom:1.6em}
-.side{color:var(--dim);text-transform:lowercase;letter-spacing:.18em;font-size:.85em}
-.now{color:var(--hi);margin-top:.2em;transition:color .6s ease}
-.det{color:var(--dim);margin-bottom:1.4em}
-.det b{display:block;font-weight:400;color:var(--ink)}
-ol.tl{list-style:none;margin:0;padding:0}
-ol.tl li{margin:0}
-ol.tl .sh{color:var(--dim);text-transform:lowercase;letter-spacing:.18em;font-size:.85em;margin:.9em 0 .15em}
-ol.tl button{all:unset;display:block;cursor:pointer;color:var(--ink);transition:color .6s ease;white-space:normal;max-width:100%;padding-left:1.9em;text-indent:-1.9em}
-ol.tl button .n{color:var(--dim);display:inline-block;width:1.9em}
-ol.tl li.on button,ol.tl li.on button .n{color:var(--hi)}
-ol.tl button:focus-visible{outline:1px dotted var(--dim)}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center bottom;background:#000;display:block;pointer-events:none}
+#bg.neg{filter:invert(1)}
+#bandcamp-ring{position:fixed;display:block;border-radius:50%;background:transparent;border:0;outline:none;box-shadow:none;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;text-decoration:none}
+#bandcamp-ring:focus{outline:none}
+#bandcamp-ring:hover{box-shadow:0 0 14px 4px rgba(70,150,255,.55),inset 0 0 10px 2px rgba(90,170,255,.35)}
+#bandcamp-ring.neg:hover{box-shadow:0 0 14px 4px rgba(255,170,60,.55),inset 0 0 10px 2px rgba(255,180,80,.35)}
 audio{display:none}
-@media (orientation:portrait){
-html,body{overflow:auto}
-.wrap{position:static;display:flex;flex-direction:column;align-items:stretch;min-height:100%}
-.stage{width:100vw;height:100vw}
-.notes{padding:18px 20px 0;text-align:left;font-size:12px}
-.right{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.stage{order:0}.left{order:1}.right{order:2}
-html,body{overflow-x:hidden}
-ol.tl button{white-space:normal}
-}
 </style>
 </head><body>
-<div class="wrap">
-<div class="notes left" id="left">
-<div class="artist">icarus syndrome</div>
-<div class="album">Ernest Goes to the Greek Islands</div>
-<div class="side" id="side">side a</div>
-<div class="now" id="now">Rutherford Meets Echo</div>
-</div>
-<div class="stage" id="stage">
-<video id="still" src="loops/ernest-loop-A-still-glass.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-<video id="map" src="loops/ernest-loop-C-aegean-map.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-<button id="flip" class="hot" type="button" aria-label="Inside map" tabindex="-1"></button>
-</div>
-<div class="notes right" id="right">
-<div class="det"><b>FDRL004</b>12-track cassette<br>34:17</div>
-<ol class="tl" id="tl"></ol>
-</div>
-</div>
-<audio id="a" src="loops/ernest-full-album.mp3" preload="auto"></audio>
+<video id="bg" src="loops/tv-sparkle-loop.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
+<a id="bandcamp-ring" href="https://rollfilmrecords.bandcamp.com" target="_blank" rel="noopener" aria-label="Roll Film Records Bandcamp"></a>
+<audio id="tape" src="loops/pie-rhymes-full-tape.mp3" loop preload="auto"></audio>
 <script>
 (function(){
-/* Printed J-card titles, FDRL004: [start seconds, title, side] */
-var TRACKS=[
-[0.00,"Rutherford Meets Echo","A"],
-[74.29,"Borgnine On Naxos","A"],
-[208.43,"Che's Conquering of Ithica","A"],
-[354.44,"The Tubb Gorgons","A"],
-[496.13,"Ernestoic Ghosts of Delphi","A"],
-[843.26,"Schoedsack Shoots Dr. Cyclops","A"],
-[1036.29,"Ernst Paints the Dikteon Caves","B"],
-[1147.25,"Wading the Aegean With Frank","B"],
-[1409.18,"Dryadic Gallo","B"],
-[1574.59,"The Banks of Mykonos","B"],
-[1714.67,"Delos P. Worrell","B"],
-[1881.34,"Hey Vern, It's Ikaria","B"]];
+var SIDE_B_AT=1366.45;
+/* Glowing blue ring knob, measured on the 2016x1512 source frame */
+var SRC_W=2016,SRC_H=1512,RING_X=890.2,RING_Y=1462.6,RING_R=60,HIT_R=92;
+var bg=document.getElementById("bg");
+var ring=document.getElementById("bandcamp-ring");
+var tape=document.getElementById("tape");
 
-var stage=document.getElementById("stage");
-var still=document.getElementById("still"),map=document.getElementById("map");
-var a=document.getElementById("a");
-var flip=document.getElementById("flip");
-var tl=document.getElementById("tl");
-var nowEl=document.getElementById("now"),sideEl=document.getElementById("side");
-var vids=[still,map];
-var SIDE_B_AT=TRACKS[6][0];
-
-vids.forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
-v.addEventListener("ended",function(){v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});});});
-
-var items=[];
-TRACKS.forEach(function(T,i){
-if(i===0||i===6){var h=document.createElement("li");h.className="sh";h.textContent=i===0?"side a":"side b";tl.appendChild(h);}
-var li=document.createElement("li");var b=document.createElement("button");b.type="button";
-var n=document.createElement("span");n.className="n";n.textContent=(i+1)+".";
-b.appendChild(n);b.appendChild(document.createTextNode(T[1]));
-b.addEventListener("click",function(ev){ev.stopPropagation();try{a.currentTime=T[0]+0.01;}catch(e){}
-var q=a.play();if(q&&q.catch)q.catch(function(){});sync();});
-li.appendChild(b);tl.appendChild(li);items.push(li);});
-
-function sync(){
-var t=a.currentTime||0,idx=0;
-for(var i=0;i<TRACKS.length;i++){if(t>=TRACKS[i][0])idx=i;}
-nowEl.textContent=TRACKS[idx][1];
-sideEl.textContent="side "+TRACKS[idx][2].toLowerCase();
-for(var j=0;j<items.length;j++){items[j].classList.toggle("on",j===idx);}
-stage.classList.toggle("neg",t>=SIDE_B_AT);
+/* rendered box of the object-fit:cover, object-position:50% 100% video */
+function place(){
+var vw=window.innerWidth,vh=window.innerHeight;
+var s=Math.max(vw/SRC_W,vh/SRC_H);
+var rw=SRC_W*s,rh=SRC_H*s;
+var ox=(vw-rw)*0.5,oy=(vh-rh)*1.0;
+var cx=ox+RING_X*s,cy=oy+RING_Y*s;
+var r=Math.max(HIT_R*s,22);
+ring.style.left=(cx-r)+"px";
+ring.style.top=(cy-r)+"px";
+ring.style.width=(2*r)+"px";
+ring.style.height=(2*r)+"px";
 }
-["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){a.addEventListener(e,sync);});
-setInterval(sync,250);
-a.addEventListener("ended",function(){a.currentTime=0;sync();});
+window.addEventListener("resize",place);
+window.addEventListener("orientationchange",place);
+window.addEventListener("load",place);
+if(window.visualViewport)window.visualViewport.addEventListener("resize",place);
+place();
+
+function keepVideo(){bg.muted=true;if(bg.paused){var p=bg.play();if(p&&p.catch)p.catch(function(){});}}
+keepVideo();
+bg.addEventListener("pause",function(){setTimeout(keepVideo,50);});
+
+/* instant hard cut to negative once Side B starts */
+function sync(){
+var neg=(tape.currentTime||0)>=SIDE_B_AT;
+bg.classList.toggle("neg",neg);
+ring.classList.toggle("neg",neg);
+}
+["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){tape.addEventListener(e,sync);});
+setInterval(sync,200);
 sync();
 
-/* hidden corner hotspot: crossfade Still Glass <-> Living Aegean Map */
-var lastFlip=0;
-function toggleMap(ev){
-if(ev){ev.preventDefault();ev.stopPropagation();}
-var now=Date.now();if(now-lastFlip<400)return;lastFlip=now;
-stage.classList.toggle("map");
+/* audio: try to start on load; browsers that block it wait for the first tap */
+var started=false;
+function tryAuto(){
+var p=tape.play();
+if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}
 }
-["pointerdown","touchstart","mousedown","click"].forEach(function(e){flip.addEventListener(e,function(ev){ev.stopPropagation();});});
-flip.addEventListener("click",toggleMap);
-flip.addEventListener("pointerup",function(ev){if(ev.pointerType!=="mouse")toggleMap(ev);});
+tryAuto();
 
-function inHotspot(ev){
+function onRing(ev){
 var t=ev&&ev.target;
-if(t&&(t===flip||flip.contains(t)))return true;
-if(ev&&typeof ev.clientX==="number"&&(ev.clientX||ev.clientY)){var r=flip.getBoundingClientRect();
-if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)return true;}
-return false;}
+if(t&&(t===ring||ring.contains(t)))return true;
+if(ev&&typeof ev.clientX==="number"){var b=ring.getBoundingClientRect();
+if(ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom)return true;}
+return false;
+}
+["pointerdown","touchstart","mousedown"].forEach(function(e){ring.addEventListener(e,function(ev){ev.stopPropagation();});});
+ring.addEventListener("click",function(ev){ev.stopPropagation();});
 
-/* tap the artwork or margins (outside the hotspot and track list) to play/pause the full album */
 var last=0;
-function toggle(ev){
-var t=ev&&ev.target;
-if(t&&t.closest&&t.closest("#tl"))return;
-if(inHotspot(ev))return;
+function tap(ev){
+if(onRing(ev))return;
 var now=Date.now();if(now-last<350)return;last=now;
-vids.forEach(function(v){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
-if(a.paused){var r=a.play();if(r&&r.catch)r.catch(function(){});}else{a.pause();}
+keepVideo();
+if(!started||tape.paused){
+var p=tape.play();
+if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}else{started=true;}
+}else{
+tape.pause();
 }
-["pointerdown","touchstart","click"].forEach(function(e){document.addEventListener(e,toggle,true);});
-document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#tl"))return;ev.preventDefault();toggle(ev);}},true);
+}
+document.addEventListener("click",tap);
+document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring)return;ev.preventDefault();tap(ev);}});
 })();
 </script>
 </body></html>
