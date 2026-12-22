@@ -52,7 +52,7 @@ const VS = [
 'attribute vec3 aPos; attribute vec3 aNormal; attribute vec3 aColor; attribute vec2 aUV; attribute float aKind;',
 'uniform mat4 uVP; uniform highp float uTime;',
 'varying vec3 vN; varying vec3 vC; varying vec2 vUV; varying float vK; varying vec3 vW; varying float vFog;',
-'void main(){ vec3 p=aPos; if(aKind>3.5 && aKind<4.5){ p.y += 0.03*sin(uTime*1.6 + p.x*0.9 + p.z*0.7);} vW=p; vN=aNormal; vC=aColor; vUV=aUV; vK=aKind; vec4 cp=uVP*vec4(p,1.0); vFog=cp.w; gl_Position=cp; }'].join('\n');
+'void main(){ vec3 p=aPos; if(aKind>3.5 && aKind<4.5){ p.y += 0.004*sin(uTime*1.6 + p.x*0.9 + p.z*0.7);} vW=p; vN=aNormal; vC=aColor; vUV=aUV; vK=aKind; vec4 cp=uVP*vec4(p,1.0); vFog=cp.w; gl_Position=cp; }'].join('\n');
 const FS = [
 '#extension GL_OES_standard_derivatives : enable',
 'precision mediump float;',
@@ -100,7 +100,7 @@ const FS = [
 '  } else { col = vC; alpha *= uAlpha; }',
 '  col += uGlow * uStreet * step(0.5,vK) * step(vK,1.5) * 0.0;',
 '  float fog = smoothstep(55.0, 150.0, vFog);',
-'  col = mix(col, vec3(0.05,0.08,0.14), fog);',
+'  col = mix(col, vec3(0.74,0.85,0.93), fog);',
 '  gl_FragColor = vec4(col, alpha);',
 '}'].join('\n');
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){window.__fsvErrors.push(gl.getShaderInfoLog(s));console.error(gl.getShaderInfoLog(s));}return s;}
@@ -761,7 +761,7 @@ function freeWalk(dt){
   if(!f && !s) { bob*=0.85; return; }
   glide=null;
   const sp=3.2*dt; const fx=Math.sin(cam.syaw), fz=Math.cos(cam.syaw);
-  const dx=(fx*f + Math.cos(cam.syaw)*s)*sp, dz=(fz*f - Math.sin(cam.syaw)*s)*sp;
+  const dx=(fx*f - Math.cos(cam.syaw)*s)*sp, dz=(fz*f + Math.sin(cam.syaw)*s)*sp;   // A is left, D is right
   const nx=cam.pos[0]+dx, nz=cam.pos[2]+dz;
   if(walkableAt(nx,cam.pos[2])) cam.pos[0]=nx;
   if(walkableAt(cam.pos[0],nz)) cam.pos[2]=nz;
@@ -887,7 +887,7 @@ const FFS = ['precision mediump float;','varying vec3 vN; varying vec2 vUV; vary
  '  col = mix(col, col*vec3(1.05,1.0,0.9), uStreet*0.35);',
  '  col *= mix(1.0, 0.62, uXray);',
  '  float fog = smoothstep(55.0,150.0,vFog);',
- '  col = mix(col, vec3(0.05,0.08,0.14), fog);',
+ '  col = mix(col, vec3(0.74,0.85,0.93), fog);',
  '  gl_FragColor = vec4(col,1.0);',
  '}'].join('\n');
 const fprog=gl.createProgram(); gl.attachShader(fprog,sh(gl.VERTEX_SHADER,FVS)); gl.attachShader(fprog,sh(gl.FRAGMENT_SHADER,FFS)); gl.linkProgram(fprog);
@@ -943,15 +943,15 @@ function wallQuad(m, side, x0,x1,y0,y1,z0,z1, off){
   off=off==null?0.025:off;
   if(side==='south') m.quad([x0,y0,z0-off],[x1,y0,z0-off],[x1,y1,z0-off],[x0,y1,z0-off],[0,0,-1],UV_WALL_M);
   if(side==='north') m.quad([x1,y0,z1+off],[x0,y0,z1+off],[x0,y1,z1+off],[x1,y1,z1+off],[0,0,1],UV_WALL_M);
-  if(side==='east')  m.quad([x0-off,y0,z1],[x0-off,y0,z0],[x0-off,y1,z0],[x0-off,y1,z1],[-1,0,0],UV_WALL);
-  if(side==='west')  m.quad([x1+off,y0,z0],[x1+off,y0,z1],[x1+off,y1,z1],[x1+off,y1,z0],[1,0,0],UV_WALL);
+  if(side==='east')  m.quad([x0-off,y0,z1],[x0-off,y0,z0],[x0-off,y1,z0],[x0-off,y1,z1],[-1,0,0],UV_WALL_M);
+  if(side==='west')  m.quad([x1+off,y0,z0],[x1+off,y0,z1],[x1+off,y1,z1],[x1+off,y1,z0],[1,0,0],UV_WALL_M);
 }
 function courtQuad(m, side, cx0,cx1,y0,y1,cz0,cz1){ // courtyard-facing inner wall; "north" = the north wing's inner (south-looking) face
   const off=0.02;
   if(side==='north') m.quad([cx0,y0,cz1-off],[cx1,y0,cz1-off],[cx1,y1,cz1-off],[cx0,y1,cz1-off],[0,0,-1],UV_WALL_M);
   if(side==='south') m.quad([cx1,y0,cz0+off],[cx0,y0,cz0+off],[cx0,y1,cz0+off],[cx1,y1,cz0+off],[0,0,1],UV_WALL_M);
-  if(side==='west')  m.quad([cx1-off,y0,cz1],[cx1-off,y0,cz0],[cx1-off,y1,cz0],[cx1-off,y1,cz1],[-1,0,0],UV_WALL);
-  if(side==='east')  m.quad([cx0+off,y0,cz0],[cx0+off,y0,cz1],[cx0+off,y1,cz1],[cx0+off,y1,cz0],[1,0,0],UV_WALL);
+  if(side==='west')  m.quad([cx1-off,y0,cz1],[cx1-off,y0,cz0],[cx1-off,y1,cz0],[cx1-off,y1,cz1],[-1,0,0],UV_WALL_M);
+  if(side==='east')  m.quad([cx0+off,y0,cz0],[cx0+off,y0,cz1],[cx0+off,y1,cz1],[cx0+off,y1,cz0],[1,0,0],UV_WALL_M);
 }
 function facadeSpan(a){ // vertical span the wall art covers (daylight part of the anchor)
   const [x0,x1,z0,z1]=footprint(a);
@@ -1089,7 +1089,16 @@ function plaqueFor(id){ return PLAQUES[id]||null; }
 function plaqueHTML(id){ const q=plaqueFor(id); if(!q) return '';
   const fin=/^final/i.test(q.status||'');
   return '<div class="plaque'+(fin?' final':'')+'"><span class="pmark">▮</span> '+esc(q.text)+' <small>'+esc(fin?(q.author||'Bartleby Brautigan'):(q.status||'draft — awaiting Bartleby'))+'</small></div>'; }
-const plaqueBanner=document.createElement('div'); plaqueBanner.id='plaqueBanner'; document.body.appendChild(plaqueBanner);
+const plaqueBanner=document.createElement('div'); plaqueBanner.id='plaqueBanner'; plaqueBanner.setAttribute('role','button'); plaqueBanner.setAttribute('tabindex','0'); plaqueBanner.title='Hide plaque'; document.body.appendChild(plaqueBanner);
+let plaqueDismissed=null;
+function hidePlaqueBanner(){
+  plaqueDismissed=DL.plaque||plaqueDismissed;
+  plaqueBanner.classList.remove('show');
+  plaqueBanner.setAttribute('aria-hidden','true');
+  document.body.classList.remove('plaque-open');
+}
+plaqueBanner.addEventListener('click', hidePlaqueBanner);
+plaqueBanner.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); hidePlaqueBanner(); } });
 const plaqueAnchors=anchors.filter(a=>PLAQUES[a.id]);
 function nearPlaque(){
   if(streetBlend<0.5 || cam.mode==='aerial') return null;   // aerial / reset view never shows a street plaque
@@ -1113,16 +1122,25 @@ function nearPlaque(){
 function updatePlaqueBanner(){
   const n=nearPlaque(); DL.plaque=n?n.id:null;
   if(!n){ // Pass 1: leaving a stop / open space / aerial / reset: hide AND clear, so no stale stop text lingers
+    plaqueDismissed=null;
     plaqueBanner.classList.remove('show');
     if(plaqueBanner.innerHTML!=='') plaqueBanner.innerHTML='';
     plaqueBanner.setAttribute('aria-hidden','true');
+    document.body.classList.remove('plaque-open');
+    return; }
+  if(plaqueDismissed===n.id){
+    plaqueBanner.classList.remove('show');
+    plaqueBanner.setAttribute('aria-hidden','true');
+    document.body.classList.remove('plaque-open');
     return; }
   plaqueBanner.removeAttribute('aria-hidden');
   const fin=/^final/i.test(n.q.status||'');
   let html='<b>'+esc(n.title)+'</b><span>'+esc(n.q.text)+'</span><small>'+esc(fin?(n.q.author||'Bartleby Brautigan'):(n.q.status||'draft — awaiting Bartleby'))+'</small>';
   if(n.q.text.toLowerCase().startsWith(n.title.toLowerCase().split(' · ')[0])) html='<span>'+esc(n.q.text)+'</span><small>'+esc(fin?(n.q.author||'Bartleby Brautigan'):(n.q.status||'draft — awaiting Bartleby'))+'</small>';
+  html+='<button type="button" class="plaqueClose" aria-label="Hide plaque">×</button>';
   if(plaqueBanner.innerHTML!==html) plaqueBanner.innerHTML=html;
   plaqueBanner.classList.add('show');
+  document.body.classList.add('plaque-open');
 }
 
 /* ---------- 4. DethPony Web Audio hook ---------- */
@@ -1193,6 +1211,7 @@ async function toggleAudioDP(){
       audioOn=true; audioBtn.classList.add('on');
       await dp.init('./audio');
       if(dp.getState().ducked) await dp.restoreDaylight(1.2);
+      if(dp.getState().muted) dp.toggleMute(0);   // unmute, or the second On is silent
       await dp.start(AU.fade_seconds||1.6);
       audioBtn.textContent='♪ Audio: Daytime Bed'; DL.audio.mode='daytime-bed'; DL.audio.engine='dethpony-stems'; DL.audio.source='audio/daytime-soundscape.js (4 stems)';
     } else {
@@ -1287,7 +1306,7 @@ function frame(now){
         walkPhase+=dt*7; bob=Math.sin(walkPhase)*0.035;
         const mk=tour.marks[tour.nextMark];
         if(mk && tour.s>=tour.cum[mk.idx]-0.01){ tour.nextMark++; tour.pause=2.2; toast('Tour stop: '+E[TOUR[tour.nextMark-1]].name); }
-        if(tour.s>=total){ stopTour(); toast('Tour complete — welcome to the Nebulous Wafer'); }
+        if(tour.s>=total){ const L=tour.marks[tour.marks.length-1].look; cam.syaw=Math.atan2(L[0]-cam.pos[0],L[2]-cam.pos[2]); stopTour(); toast('Tour complete — welcome to the Nebulous Wafer'); }
       }
     } else freeWalk(dt);
     view=captureStreet(); view.eye[1]+=bob; view.target[1]+=bob;
@@ -1299,7 +1318,7 @@ function frame(now){
   const V=M4.lookAt(view.eye,view.target,view.up);
   VP=M4.mul(P,V);
 
-  gl.clearColor(0.043,0.07,0.125,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.clearColor(0.74,0.85,0.93,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
   gl.uniformMatrix4fv(U.uVP,false,VP); gl.uniform1f(U.uTime,time); gl.uniform1i(U.uTex,0); gl.uniform1f(U.uXray,xray);
   gl.uniform1f(U.uStreet,streetBlend); gl.uniform3f(U.uGlow,1,0.8,0.4);
@@ -1311,7 +1330,7 @@ function frame(now){
   gl.activeTexture(gl.TEXTURE0);
 
   gl.disable(gl.BLEND); gl.depthMask(true);
-  drawMesh(GM.outer); drawMesh(GM.slab);
+  if(xray<0.02){ drawMesh(GM.outer); drawMesh(GM.slab); }   // lift the lid so Z < 0 (Deep End) can show
   if(xray>0.02){ gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); drawMesh(GM.under, xray*0.9); gl.disable(gl.BLEND); }
   if(xray>0.02){ gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
   drawMesh(GM.ground);
