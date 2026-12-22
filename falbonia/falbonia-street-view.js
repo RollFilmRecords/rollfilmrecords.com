@@ -778,7 +778,7 @@ function openDrawer(e){
   h+='<table><tr><td>cols</td><td>'+esc(e.grid_x_range)+'</td></tr><tr><td>rows</td><td>'+esc(e.grid_y_range)+'</td></tr><tr><td>Z</td><td>'+e.z_min+' .. '+(e.z_max>=0?'+':'')+e.z_max+'</td></tr><tr><td>note</td><td>'+esc(e.note)+'</td></tr><tr><td>source</td><td>'+esc(e.source_file)+'</td></tr></table>';
   if(e.host) h+='<div class="sub">Parcel sits inside '+esc(e.host.name)+'</div>';
   if(e.cols) h+='<button class="btn primary" id="goHere">'+(cam.mode==='aerial'?'▼ Dive to this spot':'⇢ Glide here')+'</button>';
-  PORTALS.filter(p=>p.anchor===e.id).forEach(p=>{ h+='<div class="portalCard'+(p.style==='lobby'?' lobby':'')+'"><div class="sub">'+esc(p.where)+'</div>'+plaqueHTML(p.plaque)+'<a class="portalBtn" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.button)+'</a><div class="sub portalLbl">'+esc(p.label)+' · '+esc(p.piece)+'</div></div>'; });
+  PORTALS.filter(p=>p.anchor===e.id).forEach(p=>{ h+='<div class="portalCard'+(p.style==='lobby'?' lobby':'')+'"><div class="sub">'+esc(p.where)+'</div>'+plaqueHTML(p.plaque)+'<a class="portalBtn" href="'+esc(portalHref(p.url))+'">'+esc(String(p.button||'').replace(/\s*↗\s*/g,' '))+'</a><div class="sub portalLbl">'+esc(p.label)+' · '+esc(p.piece)+'</div></div>'; });
   if(FACADES[e.id]){ const f=DL.facades[e.id]||{}; h+='<h3>UV FACADE SLOT</h3><div class="sub">'+(f.textured? 'UV-mapped walls live: '+esc((f.walls||[]).join(', ')) : 'assets/facades/'+esc(e.id)+'/ — empty slot, showing daylight shaded block until art drops in')+'</div>'; }
   if(e.interior){ h+='<h3>STRUCTURE INTERIOR · CONCEPT VIEWS</h3>'; e.interior.images.forEach(im=>{h+='<a href="'+esc(im.local)+'" target="_blank"><img src="'+esc(im.local)+'" alt="'+esc(im.name)+'"></a><div class="sub">'+esc(im.name)+'</div>';}); }
   if(e.party){ h+='<h3>PARTY ROOM · '+esc(e.party.slug)+'</h3>';
@@ -1054,13 +1054,18 @@ PORTALS.forEach(p=>{
     portalMesh.disc(x,0.04,z,0.30,[0.98,0.86,0.50],5,24); }
   else { portalMesh.disc(x,0.16,z,0.78,[0.55,0.35,0.95],5,36,0.62); portalMesh.disc(x,0.155,z,0.62,[0.80,0.62,1.0],5,36,0.56); }
   const el=document.createElement('button'); el.className='portalMark'; el.id='portal_'+p.id;
-  el.innerHTML='<span class="pring"></span><span class="ptxt">'+esc(p.label)+' ↗</span>';
+  el.innerHTML='<span class="pring"></span><span class="ptxt">'+esc(p.label)+'</span>';
   if(p.style==='lobby') el.classList.add('lobby');
-  el.title=p.piece+' — opens in a new tab';
+  el.title=p.piece+' — enter';
   el.onclick=(ev)=>{ ev.stopPropagation(); openPortal(p); };
   labelsEl.appendChild(el); p._el=el;
 });
-function openPortal(p){ audioDuck(); try{ window.open(p.url,'_blank','noopener,noreferrer'); }catch(_){} toast('Opening '+p.piece+' ('+(p.side||'Night-Side')+') in a new tab'); }
+function portalHref(url){
+  const s=String(url||'');
+  const m=s.match(/(?:^|\/)falbonia\/(hotel-intaglio|deep-end|groksonian)\/?$/i) || s.match(/^(hotel-intaglio|deep-end|groksonian)\/?$/i);
+  return m ? (m[1]+'/') : s;
+}
+function openPortal(p){ audioDuck(); const href=portalHref(p.url); toast('Entering '+p.piece+' ('+(p.side||'Night-Side')+')'); window.location.href=href; }
 function updatePortals(){
   const W=canvas.clientWidth,H=canvas.clientHeight;
   PORTALS.forEach(p=>{

@@ -541,21 +541,25 @@
     requestAnimationFrame(frame);
   }
 
-  /* boot: start in orbital globe mode */
-  document.body.classList.add("globe-mode");
-  document.body.classList.remove("town-mode");
+  function wantsTownView() {
+    try {
+      const hash = String(location.hash || "").replace(/^#/, "").split(/[?&]/)[0].toLowerCase();
+      const view = new URLSearchParams(location.search).get("view");
+      return hash === "town" || String(view || "").toLowerCase() === "town";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /* boot: globe by default; #town or ?view=town opens the street directly */
   HOME.dist = orbitalDist();
   state.dist = HOME.dist;
-  const townCanvas = document.getElementById("gl");
-  if (townCanvas) townCanvas.style.opacity = "0";
-  showTownChrome(false);
-    canvas.style.display = "block";
-    if (globeBtn) { globeBtn.textContent = "◉ Globe"; globeBtn.classList.add("on"); }
-    if (caption) caption.textContent = "Falbonia Topographic Globe · Intaglio Plate Print";
+  if (caption) caption.textContent = "Falbonia Topographic Globe · Intaglio Plate Print";
 
   window.__falboniaGlobe = {
     dive: startDive,
     rise: startRise,
+    enterTown: enterTown,
     state: () => ({
       mode: state.mode,
       yaw: state.yaw,
@@ -564,6 +568,22 @@
       fade: state.fade,
     }),
   };
+
+  if (wantsTownView()) {
+    enterTown();
+  } else {
+    document.body.classList.add("globe-mode");
+    document.body.classList.remove("town-mode");
+    const townCanvas = document.getElementById("gl");
+    if (townCanvas) townCanvas.style.opacity = "0";
+    showTownChrome(false);
+    canvas.style.display = "block";
+    if (globeBtn) { globeBtn.textContent = "◉ Globe"; globeBtn.classList.add("on"); }
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (wantsTownView() && state.mode === "globe") enterTown();
+  });
 
   requestAnimationFrame(frame);
 })();

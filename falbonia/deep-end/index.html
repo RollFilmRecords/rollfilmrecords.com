@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>The Deep End</title>
 <meta name="claude:search" content="A walkable lo-fi 3D pool hall under the fictional floating town of Falbonia, and the hotel above it. Dive through the courtyard pool into an eight-lane pool nearly as wide as the town, with clockwork swimmers that each play one track, or climb Hotel Intaglio: lobby, coral-snake stairs, two floors of forty rooms with doors to knock on, a press room, a high dive and a roof at first light. Move pad and drag-to-look on a phone, or WASD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +52,9 @@ body.hall #go2 .h,body:not(.hall) #go2 .d{display:none}
 #intro ul{margin:8px 0 12px;padding-left:18px}
 #go{font-size:16px;background:var(--teal);color:#eafaf6;padding:10px 16px;min-height:46px}
 #err{position:fixed;left:12px;right:12px;bottom:40%;text-align:center;display:none}
-@media (max-width:520px){#act{bottom:max(152px,calc(146px + env(safe-area-inset-bottom)))}#say{left:38%;max-width:62vw}#plan{width:88px;height:88px}#bob{bottom:max(152px,calc(146px + env(safe-area-inset-bottom)))}#go2 button{font-size:13px;min-height:38px}#pad{width:118px;height:118px}#modes button{font-size:13px}#map{width:120px;height:40px}}
+#falboniaBack{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:10000;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 12px;background:rgba(237,225,198,.92);color:var(--ink);text-decoration:none;font:15px/1.2 "Special Elite","Courier New",monospace;box-shadow:1px 2px 0 rgba(0,0,0,.35);transform:rotate(.7deg);letter-spacing:.02em;-webkit-tap-highlight-color:transparent}
+#falboniaBack:hover,#falboniaBack:focus-visible{background:#cfe0dc;outline:2px solid #9fd6e8;outline-offset:2px}
+@media (max-width:520px){#act{bottom:max(152px,calc(146px + env(safe-area-inset-bottom)))}#say{left:38%;max-width:62vw}#plan{width:88px;height:88px}#bob{bottom:max(152px,calc(146px + env(safe-area-inset-bottom)))}#go2 button{font-size:13px;min-height:38px}#pad{width:118px;height:118px}#modes button{font-size:13px}#map{width:120px;height:40px}#top{max-width:58vw}#falboniaBack{font-size:14px;padding:8px 10px}}
 @media (max-height:520px){#go2 button{min-height:32px;padding:2px 8px}#go2{gap:3px}}
 </style>
 </head>
@@ -103,6 +106,7 @@ body.hall #go2 .h,body:not(.hall) #go2 .d{display:none}
     <button id="go">Start at the hotel pool</button>
   </div>
 </div>
+<a id="falboniaBack" href="../#town">← Falbonia</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
