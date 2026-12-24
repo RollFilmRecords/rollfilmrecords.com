@@ -784,11 +784,11 @@ function openDrawer(e){
   if(e.party){ h+='<h3>PARTY ROOM · '+esc(e.party.slug)+'</h3>';
     if(e.party.lofted) h+='<a href="'+esc(e.party.lofted)+'" target="_blank"><img src="'+esc(e.party.lofted)+'" alt="lofted 3D"></a><div class="sub">lofted 3D</div>';
     if(e.party.unfolded) h+='<a href="'+esc(e.party.unfolded)+'" target="_blank"><img src="'+esc(e.party.unfolded)+'" alt="unfolded walls"></a><div class="sub">unfolded walls</div>';
-    if(e.party.live) h+='<div><a href="'+esc(e.party.live)+'" target="_blank">room-live notes ↗</a></div>'; }
-  if(e.vr){ h+='<h3>HTML VR DEN FILE</h3><div><a href="'+esc(e.vr.href)+'" target="_blank">▶ Enter '+esc(e.vr.slug)+' VR den ↗</a></div>'; }
+    /* staged Dec 23: room-live notes are not shipped in the hosted package (404) — link removed */ }
+  /* staged Dec 23: VR den HTML is not shipped in the hosted package (404) — link removed */
   if(!e.interior && !e.party && !e.vr){
     const hosted=denizens.filter(d=>d.host===e && (d.party||d.vr));
-    if(hosted.length){ h+='<h3>DENIZEN PARCELS INSIDE</h3>'; hosted.forEach(d=>{ h+='<div style="margin:4px 0">'+esc(d.name)+' ('+d.cols[0]+','+d.rows[0]+') — '+(d.party?'<a href="'+esc(d.party.lofted)+'" target="_blank">party room</a> · ':'')+(d.vr?'<a href="'+esc(d.vr.href)+'" target="_blank">VR den</a>':'')+'</div>'; }); }
+    if(hosted.length){ h+='<h3>DENIZEN PARCELS INSIDE</h3>'; hosted.forEach(d=>{ h+='<div style="margin:4px 0">'+esc(d.name)+' ('+d.cols[0]+','+d.rows[0]+') — '+(d.party?'<a href="'+esc(d.party.lofted)+'" target="_blank">party room</a>':'')+'</div>'; }); }
     else h+='<div class="sub">No matched render on disk for this datum row.</div>';
   }
   b.innerHTML=h; $('drawer').classList.add('open');
@@ -1189,7 +1189,7 @@ async function toggleAudio(){
     if(!audioOn) return;
     if(b){ if(!bedSrc) startBed(); audioBtn.textContent='♪ Audio: Daytime Bed'; DL.audio.mode='daytime-bed'; }
     else { if(!synthNodes) startSynth(); audioBtn.textContent='♪ Audio: Daytime Air'; DL.audio.mode='placeholder';
-      if(!AU.src) toast("Drop assets/audio/daytime-bed.mp3 for DethPony's analog bed"); }
+      if(!AU.src) toast("Drop audio/daytime-master-bed.mp3 for DethPony's analog bed"); }
     fadeTo(AU.gain||0.55, fade);
   } else {
     audioOn=false; audioBtn.classList.remove('on'); audioBtn.textContent='♪ Audio: Off'; DL.audio.mode='off';
