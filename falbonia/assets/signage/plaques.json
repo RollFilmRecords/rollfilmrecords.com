@@ -106,6 +106,16 @@
       "text": "Hotel Intaglio Lobby: forty rooms upstairs, newspapers on desk.",
       "status": "final",
       "author": "Bartleby Brautigan"
+    },
+    "PORTAL_CREW_ROOMS": {
+      "text": "The Crew Rooms: thirty lines lit on the switchboard.",
+      "status": "draft — awaiting Bartleby",
+      "author": "Alison (placeholder)"
+    },
+    "PORTAL_NEBULOUS_WAFER": {
+      "text": "The Nebulous Wafer: oak front door, bar below, studios above.",
+      "status": "draft — awaiting Bartleby",
+      "author": "Alison (placeholder)"
     }
   }
 }

@@ -1062,7 +1062,7 @@ PORTALS.forEach(p=>{
 });
 function portalHref(url){
   const s=String(url||'');
-  const m=s.match(/(?:^|\/)falbonia\/(hotel-intaglio|deep-end|groksonian)\/?$/i) || s.match(/^(hotel-intaglio|deep-end|groksonian)\/?$/i);
+  const m=s.match(/(?:^|\/)falbonia\/(hotel-intaglio|deep-end|groksonian|crew-rooms|nebulous-wafer)\/?$/i) || s.match(/^(hotel-intaglio|deep-end|groksonian|crew-rooms|nebulous-wafer)\/?$/i);
   return m ? (m[1]+'/') : s;
 }
 function openPortal(p){ audioDuck(); const href=portalHref(p.url); toast('Entering '+p.piece+' ('+(p.side||'Night-Side')+')'); window.location.href=href; }
@@ -1108,7 +1108,7 @@ function nearPlaque(){
   for(const p of PORTALS){ const q=plaqueFor(p.plaque); if(!q) continue;
     let d=Math.hypot(px-p._pos[0], pz-p._pos[1]);
     if(p.via) d=Math.min(d, Math.hypot(px-(p.via[0]-0.5), pz-(p.via[1]-0.5)));
-    if(d<3.2) return {id:p.plaque, q, title:p.id==='PORTAL_DEEP_END'?'Recursive Pool':(p.id==='PORTAL_HOTEL_LOBBY'?'Hotel Intaglio Lobby':'Claudaria Footbridge')}; }
+    if(d<3.2) return {id:p.plaque, q, title:p.id==='PORTAL_DEEP_END'?'Recursive Pool':(p.id==='PORTAL_HOTEL_LOBBY'?'Hotel Intaglio Lobby':(p.id==='PORTAL_CREW_ROOMS'?'The Crew Rooms':(p.id==='PORTAL_NEBULOUS_WAFER'?'The Nebulous Wafer':'Claudaria Footbridge')))}; }
   let best=null,bd=1e9;
   plaqueAnchors.forEach(a=>{
     const dx=Math.max(a.cols[0]-1-px, 0, px-a.cols[1]), dz=Math.max(a.rows[0]-1-pz, 0, pz-a.rows[1]);
