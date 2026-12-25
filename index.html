@@ -12,92 +12,85 @@
 <meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
 <style>
 html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
-#bg{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center bottom;background:#000;display:block;pointer-events:none}
-#bg.neg{filter:invert(1)}
-#bandcamp-ring{position:fixed;display:block;border-radius:50%;background:transparent;border:0;outline:none;box-shadow:none;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;text-decoration:none}
-#bandcamp-ring:focus{outline:none}
-#bandcamp-ring:hover{box-shadow:0 0 14px 4px rgba(70,150,255,.55),inset 0 0 10px 2px rgba(90,170,255,.35)}
-#bandcamp-ring.neg:hover{box-shadow:0 0 14px 4px rgba(255,170,60,.55),inset 0 0 10px 2px rgba(255,180,80,.35)}
-audio{display:none}
+#v{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,100dvh);height:min(100vw,100dvh);object-fit:contain;display:block;background:#000}
+#hint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;color:rgba(255,255,255,.34);font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;pointer-events:none;opacity:0;transition:opacity .35s;z-index:2}
+#hint.on{opacity:1}
 </style>
 </head><body>
-<video id="bg" src="loops/tv-sparkle-loop.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
-<a id="bandcamp-ring" href="https://rollfilmrecords.bandcamp.com" target="_blank" rel="noopener" aria-label="Roll Film Records Bandcamp"></a>
-<audio id="tape" src="loops/pie-rhymes-full-tape.mp3" loop preload="auto"></audio>
+<video id="v" src="loops/christmas-in-prison.mp4" loop playsinline preload="auto" disablepictureinpicture></video>
+<div id="hint">tap for sound</div>
 <script>
 (function(){
-var SIDE_B_AT=1366.45;
-/* Glowing blue ring knob, measured on the 2016x1512 source frame */
-var SRC_W=2016,SRC_H=1512,RING_X=890.2,RING_Y=1462.6,RING_R=60,HIT_R=92;
-var bg=document.getElementById("bg");
-var ring=document.getElementById("bandcamp-ring");
-var tape=document.getElementById("tape");
-
-/* rendered box of the object-fit:cover, object-position:50% 100% video */
-function place(){
-var vw=window.innerWidth,vh=window.innerHeight;
-var s=Math.max(vw/SRC_W,vh/SRC_H);
-var rw=SRC_W*s,rh=SRC_H*s;
-var ox=(vw-rw)*0.5,oy=(vh-rh)*1.0;
-var cx=ox+RING_X*s,cy=oy+RING_Y*s;
-var r=Math.max(HIT_R*s,22);
-ring.style.left=(cx-r)+"px";
-ring.style.top=(cy-r)+"px";
-ring.style.width=(2*r)+"px";
-ring.style.height=(2*r)+"px";
-}
-window.addEventListener("resize",place);
-window.addEventListener("orientationchange",place);
-window.addEventListener("load",place);
-if(window.visualViewport)window.visualViewport.addEventListener("resize",place);
-place();
-
-function keepVideo(){bg.muted=true;if(bg.paused){var p=bg.play();if(p&&p.catch)p.catch(function(){});}}
-keepVideo();
-bg.addEventListener("pause",function(){setTimeout(keepVideo,50);});
-
-/* instant hard cut to negative once Side B starts */
-function sync(){
-var neg=(tape.currentTime||0)>=SIDE_B_AT;
-bg.classList.toggle("neg",neg);
-ring.classList.toggle("neg",neg);
-}
-["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){tape.addEventListener(e,sync);});
-setInterval(sync,200);
-sync();
-
-/* audio: try to start on load; browsers that block it wait for the first tap */
+var v=document.getElementById("v");
+var hint=document.getElementById("hint");
+var soundOn=false;
+var hintGone=false;
+var startAt=null;
+var placed=false;
 var started=false;
-function tryAuto(){
-var p=tape.play();
-if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}
-}
-tryAuto();
 
-function onRing(ev){
-var t=ev&&ev.target;
-if(t&&(t===ring||ring.contains(t)))return true;
-if(ev&&typeof ev.clientX==="number"){var b=ring.getBoundingClientRect();
-if(ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom)return true;}
-return false;
+/* random drop-in: each visit starts somewhere in the loop, not always at 0:00 */
+function place(){
+var d=v.duration;
+if(placed||!d||!isFinite(d))return;
+if(startAt===null)startAt=Math.random()*d;
+try{v.currentTime=startAt;}catch(e){}
 }
-["pointerdown","touchstart","mousedown"].forEach(function(e){ring.addEventListener(e,function(ev){ev.stopPropagation();});});
-ring.addEventListener("click",function(ev){ev.stopPropagation();});
+function confirmPlace(){
+if(placed||startAt===null)return;
+if(Math.abs(v.currentTime-startAt)<1.25)placed=true;
+else place();
+}
+function showHint(on){
+if(hintGone){hint.classList.remove("on");return;}
+hint.classList.toggle("on",!!on);
+}
+function hideHintForever(){hintGone=true;hint.classList.remove("on");}
+
+function begin(){
+if(started)return;
+started=true;
+trySound();
+}
+function startMuted(){
+v.muted=true;
+var p=v.play();
+if(p&&p.catch)p.catch(function(){});
+showHint(true);
+}
+function trySound(){
+v.muted=false;
+var p=v.play();
+if(p&&p.then){
+p.then(function(){soundOn=true;hideHintForever();}).catch(function(){startMuted();});
+}else{soundOn=(!v.muted);if(soundOn)hideHintForever();else startMuted();}
+}
+
+v.addEventListener("loadedmetadata",function(){place();});
+v.addEventListener("seeked",function(){confirmPlace();begin();});
+v.addEventListener("canplay",function(){if(!placed)place();});
+if(v.readyState>=1)place();
+setTimeout(function(){if(!placed)place();begin();},1800);
 
 var last=0;
-function tap(ev){
-if(onRing(ev))return;
-var now=Date.now();if(now-last<350)return;last=now;
-keepVideo();
-if(!started||tape.paused){
-var p=tape.play();
-if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}else{started=true;}
-}else{
-tape.pause();
+function tap(){
+var now=Date.now();if(now-last<280)return;last=now;
+if(!soundOn||v.muted){
+if(!placed)place();
+v.muted=false;
+var p=v.play();
+if(p&&p.then){
+p.then(function(){soundOn=true;hideHintForever();}).catch(function(){v.muted=true;});
+}else{soundOn=true;hideHintForever();}
+return;
 }
+if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){});}
+else v.pause();
 }
 document.addEventListener("click",tap);
-document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring)return;ev.preventDefault();tap(ev);}});
+document.addEventListener("keydown",function(ev){
+if(ev.key===" "||ev.code==="Space"){ev.preventDefault();tap();}
+});
 })();
 </script>
 </body></html>
