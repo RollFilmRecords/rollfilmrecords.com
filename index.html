@@ -15,31 +15,43 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hid
 #v{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;display:block;background:#000}
 #hint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;color:rgba(255,255,255,.34);font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;pointer-events:none;opacity:0;transition:opacity .35s;z-index:2}
 #hint.on{opacity:1}
+audio{display:none}
 </style>
 </head><body>
-<video id="v" src="loops/christmas-in-prison.mp4" loop playsinline preload="auto" disablepictureinpicture></video>
+<video id="v" src="loops/christmas-in-prison-silent.mp4" loop muted playsinline preload="auto" disablepictureinpicture></video>
+<audio id="a" src="loops/coal-frangelico-myrrh-full-album.mp3" loop preload="auto"></audio>
 <div id="hint">tap for sound</div>
 <script>
 (function(){
 var v=document.getElementById("v");
+var a=document.getElementById("a");
 var hint=document.getElementById("hint");
 var soundOn=false;
 var hintGone=false;
-var startAt=null;
-var placed=false;
-var started=false;
+var vStart=null, vPlaced=false;
+var aStart=null, aPlaced=false;
 
-/* random drop-in: each visit starts somewhere in the loop, not always at 0:00 */
-function place(){
+function placeVideo(){
 var d=v.duration;
-if(placed||!d||!isFinite(d))return;
-if(startAt===null)startAt=Math.random()*d;
-try{v.currentTime=startAt;}catch(e){}
+if(vPlaced||!d||!isFinite(d))return;
+if(vStart===null)vStart=Math.random()*d;
+try{v.currentTime=vStart;}catch(e){}
 }
-function confirmPlace(){
-if(placed||startAt===null)return;
-if(Math.abs(v.currentTime-startAt)<1.25)placed=true;
-else place();
+function confirmVideo(){
+if(vPlaced||vStart===null)return;
+if(Math.abs(v.currentTime-vStart)<1.25)vPlaced=true;
+else placeVideo();
+}
+function placeAudio(){
+var d=a.duration;
+if(aPlaced||!d||!isFinite(d))return;
+if(aStart===null)aStart=Math.random()*d;
+try{a.currentTime=aStart;}catch(e){}
+}
+function confirmAudio(){
+if(aPlaced||aStart===null)return;
+if(Math.abs(a.currentTime-aStart)<1.5)aPlaced=true;
+else placeAudio();
 }
 function showHint(on){
 if(hintGone){hint.classList.remove("on");return;}
@@ -47,45 +59,48 @@ hint.classList.toggle("on",!!on);
 }
 function hideHintForever(){hintGone=true;hint.classList.remove("on");}
 
-function begin(){
-if(started)return;
-started=true;
-trySound();
+function keepVideo(){
+v.muted=true;
+if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}
 }
 function startMuted(){
-v.muted=true;
-var p=v.play();
-if(p&&p.catch)p.catch(function(){});
+keepVideo();
 showHint(true);
 }
 function trySound(){
-v.muted=false;
-var p=v.play();
+if(!aPlaced)placeAudio();
+var p=a.play();
 if(p&&p.then){
 p.then(function(){soundOn=true;hideHintForever();}).catch(function(){startMuted();});
-}else{soundOn=(!v.muted);if(soundOn)hideHintForever();else startMuted();}
+}else{soundOn=true;hideHintForever();}
 }
 
-v.addEventListener("loadedmetadata",function(){place();});
-v.addEventListener("seeked",function(){confirmPlace();begin();});
-v.addEventListener("canplay",function(){if(!placed)place();});
-if(v.readyState>=1)place();
-setTimeout(function(){if(!placed)place();begin();},1800);
+v.addEventListener("loadedmetadata",placeVideo);
+v.addEventListener("seeked",function(){confirmVideo();keepVideo();});
+v.addEventListener("canplay",function(){if(!vPlaced)placeVideo();keepVideo();});
+if(v.readyState>=1)placeVideo();
+keepVideo();
+
+a.addEventListener("loadedmetadata",function(){placeAudio();trySound();});
+a.addEventListener("seeked",confirmAudio);
+a.addEventListener("canplay",function(){if(!aPlaced)placeAudio();});
+if(a.readyState>=1){placeAudio();trySound();}
+setTimeout(function(){if(!aPlaced)placeAudio();if(!soundOn)trySound();},1800);
 
 var last=0;
 function tap(){
 var now=Date.now();if(now-last<280)return;last=now;
-if(!soundOn||v.muted){
-if(!placed)place();
-v.muted=false;
-var p=v.play();
+keepVideo();
+if(!soundOn){
+if(!aPlaced)placeAudio();
+var p=a.play();
 if(p&&p.then){
-p.then(function(){soundOn=true;hideHintForever();}).catch(function(){v.muted=true;});
+p.then(function(){soundOn=true;hideHintForever();}).catch(function(){});
 }else{soundOn=true;hideHintForever();}
 return;
 }
-if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){});}
-else v.pause();
+if(a.paused){var q=a.play();if(q&&q.catch)q.catch(function(){});}
+else a.pause();
 }
 document.addEventListener("click",tap);
 document.addEventListener("keydown",function(ev){
