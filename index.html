@@ -18,20 +18,24 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hid
 #bandcamp-ring:focus{outline:none}
 #bandcamp-ring:hover{box-shadow:0 0 14px 4px rgba(70,150,255,.55),inset 0 0 10px 2px rgba(90,170,255,.35)}
 #bandcamp-ring.neg:hover{box-shadow:0 0 14px 4px rgba(255,170,60,.55),inset 0 0 10px 2px rgba(255,180,80,.35)}
+#oracle-caption{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:clamp(11px,1.3vw,13px);letter-spacing:0.08em;color:rgba(245,240,232,0.82);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);pointer-events:none;z-index:4;white-space:nowrap}
+#oracle-caption.neg{filter:invert(1)}
 audio{display:none}
 </style>
 </head><body>
-<video id="bg" src="loops/tv-sparkle-loop.mp4?v=20261228" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
+<video id="bg" src="loops/oracles-clip-01-loop.mp4?v=20261228" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
 <a id="bandcamp-ring" href="https://rollfilmrecords.bandcamp.com" target="_blank" rel="noopener" aria-label="Roll Film Records Bandcamp"></a>
-<audio id="tape" src="loops/birds-original-and-chiptune.mp3?v=20261228" loop preload="auto"></audio>
+<audio id="tape" src="loops/oracles-body-electric-cassiasado.mp3?v=20261228" loop preload="auto"></audio>
+<div id="oracle-caption">The Oracles — Optimus Grimes · Coming soon</div>
 <script>
 (function(){
-var SIDE_B_AT=259.45;
-/* Glowing blue ring knob, measured on the 2016x1512 source frame */
-var SRC_W=2016,SRC_H=1512,RING_X=890.2,RING_Y=1462.6,RING_R=60,HIT_R=92;
+var SIDE_B_AT=187.2385;
+/* Top rotary knob on the right of the mini-TV, measured on the 1920x1080 Oracles Clip 01 frame */
+var SRC_W=1920,SRC_H=1080,RING_X=1690,RING_Y=393,RING_R=76,HIT_R=88;
 var bg=document.getElementById("bg");
 var ring=document.getElementById("bandcamp-ring");
 var tape=document.getElementById("tape");
+var caption=document.getElementById("oracle-caption");
 
 /* rendered box of the object-fit:cover, object-position:50% 100% video */
 function place(){
@@ -61,6 +65,7 @@ function sync(){
 var neg=(tape.currentTime||0)>=SIDE_B_AT;
 bg.classList.toggle("neg",neg);
 ring.classList.toggle("neg",neg);
+caption.classList.toggle("neg",neg);
 }
 ["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){tape.addEventListener(e,sync);});
 setInterval(sync,200);
