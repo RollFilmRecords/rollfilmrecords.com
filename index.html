@@ -14,25 +14,31 @@
 html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #bg{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center bottom;background:#000;display:block;pointer-events:none}
 #bg.neg{filter:invert(1)}
-#bandcamp-ring{position:fixed;display:block;border-radius:50%;background:transparent;border:0;outline:none;box-shadow:none;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;text-decoration:none}
+#bandcamp-ring{position:fixed;display:block;border-radius:0;background:transparent;border:0;outline:none;box-shadow:none;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;text-decoration:none}
 #bandcamp-ring:focus{outline:none}
 #bandcamp-ring:hover{box-shadow:0 0 14px 4px rgba(70,150,255,.55),inset 0 0 10px 2px rgba(90,170,255,.35)}
 #bandcamp-ring.neg:hover{box-shadow:0 0 14px 4px rgba(255,170,60,.55),inset 0 0 10px 2px rgba(255,180,80,.35)}
-#oracle-caption{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:clamp(11px,1.3vw,13px);letter-spacing:0.08em;color:rgba(245,240,232,0.82);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);pointer-events:none;z-index:4;white-space:nowrap}
+#oracle-caption{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:clamp(11px,1.3vw,13px);letter-spacing:0.08em;color:rgba(245,240,232,0.82);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);pointer-events:none;z-index:6;white-space:normal;box-sizing:border-box;padding:0 12px;overflow-wrap:anywhere}
 #oracle-caption.neg{filter:invert(1)}
-#footer-bandcamp{color:inherit;text-decoration:inherit;font:inherit;pointer-events:auto;cursor:pointer}
+#footer-bandcamp{color:inherit;text-decoration:inherit;font:inherit;pointer-events:none;cursor:default}
+#site-contact{margin-top:4px;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:10px;letter-spacing:0.08em;color:rgba(245,240,232,0.58);white-space:normal;overflow-wrap:anywhere}
+#site-contact a{color:inherit;text-decoration:inherit;font:inherit;pointer-events:auto;cursor:pointer}
+#bandcamp-ring{clip-path:polygon(17.83% 0.00%,81.53% 0.00%,100.00% 4.15%,100.00% 12.86%,94.90% 17.01%,90.45% 66.80%,86.94% 100.00%,14.65% 100.00%,9.55% 66.80%,4.46% 17.01%,0.00% 12.86%,0.00% 4.15%)}
 audio{display:none}
 </style>
 </head><body>
 <video id="bg" src="loops/falbonauts-bunnys-at-sundown-loop.mp4?v=20261230" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
-<a id="bandcamp-ring" href="https://rollfilmrecords.bandcamp.com" target="_blank" rel="noopener" aria-label="Roll Film Records Bandcamp"></a>
+<a id="bandcamp-ring" href="https://thefalbonauts505.bandcamp.com/track/bunnys-at-sundown-live-at-shangri-nah" target="_blank" rel="noopener" aria-label="The Falbonauts — Bunny's at Sundown (Live at Shangri-Nah) on Bandcamp"></a>
 <audio id="tape" src="loops/falbonauts-bunnys-at-sundown-under-my-tongue.mp3?v=20261230" loop preload="auto"></audio>
-<div id="oracle-caption"><a id="footer-bandcamp" href="https://thefalbonauts505.bandcamp.com/track/bunnys-at-sundown-live-at-shangri-nah" target="_blank" rel="noopener">The Falbonauts — Bunny's at Sundown (Live at Shangri-Nah)</a></div>
+<div id="oracle-caption"><span id="footer-bandcamp">The Falbonauts — Bunny's at Sundown (Live at Shangri-Nah)</span>
+<!-- persistent contact line — keep on every release -->
+<div id="site-contact"><a id="site-contact-link" href="mailto:dethpony@rollfilmrecords.com" onclick="event.stopPropagation()">dethpony@rollfilmrecords.com</a></div>
+</div>
 <script>
 (function(){
 var SIDE_B_AT=257.365;
-/* Rim of the foreground glass, measured on the 1440x1440 Bunny's at Sundown frame */
-var SRC_W=1440,SRC_H=1440,RING_X=931,RING_Y=1000,RING_R=76,HIT_R=88;
+/* Whole foreground beer glass, measured on the 1440x1440 Bunny's at Sundown frame */
+var SRC_W=1440,SRC_H=1440,GLASS_L=774,GLASS_T=958,GLASS_R=1088,GLASS_B=1440;
 var bg=document.getElementById("bg");
 var ring=document.getElementById("bandcamp-ring");
 var tape=document.getElementById("tape");
@@ -45,12 +51,10 @@ var vw=window.innerWidth,vh=window.innerHeight;
 var s=Math.max(vw/SRC_W,vh/SRC_H);
 var rw=SRC_W*s,rh=SRC_H*s;
 var ox=(vw-rw)*0.5,oy=(vh-rh)*1.0;
-var cx=ox+RING_X*s,cy=oy+RING_Y*s;
-var r=Math.max(HIT_R*s,22);
-ring.style.left=(cx-r)+"px";
-ring.style.top=(cy-r)+"px";
-ring.style.width=(2*r)+"px";
-ring.style.height=(2*r)+"px";
+ring.style.left=(ox+GLASS_L*s)+"px";
+ring.style.top=(oy+GLASS_T*s)+"px";
+ring.style.width=((GLASS_R-GLASS_L)*s)+"px";
+ring.style.height=((GLASS_B-GLASS_T)*s)+"px";
 }
 window.addEventListener("resize",place);
 window.addEventListener("orientationchange",place);
@@ -107,7 +111,7 @@ tape.pause();
 }
 }
 document.addEventListener("click",tap);
-document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring||document.activeElement===footerLink)return;ev.preventDefault();tap(ev);}});
+document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring||document.activeElement===footerLink||document.activeElement===document.getElementById("site-contact-link"))return;ev.preventDefault();tap(ev);}});
 })();
 </script>
 </body></html>
