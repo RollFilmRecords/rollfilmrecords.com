@@ -20,22 +20,24 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hid
 #bandcamp-ring.neg:hover{box-shadow:0 0 14px 4px rgba(255,170,60,.55),inset 0 0 10px 2px rgba(255,180,80,.35)}
 #oracle-caption{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:clamp(11px,1.3vw,13px);letter-spacing:0.08em;color:rgba(245,240,232,0.82);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);pointer-events:none;z-index:4;white-space:nowrap}
 #oracle-caption.neg{filter:invert(1)}
+#footer-bandcamp{color:inherit;text-decoration:inherit;font:inherit;pointer-events:auto;cursor:pointer}
 audio{display:none}
 </style>
 </head><body>
-<video id="bg" src="loops/oracles-clip-01-loop.mp4?v=20261228" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
+<video id="bg" src="loops/falbonauts-bunnys-at-sundown-loop.mp4?v=20261230" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
 <a id="bandcamp-ring" href="https://rollfilmrecords.bandcamp.com" target="_blank" rel="noopener" aria-label="Roll Film Records Bandcamp"></a>
-<audio id="tape" src="loops/oracles-montana-elly.mp3?v=20261229" loop preload="auto"></audio>
-<div id="oracle-caption">The Oracles — Optimus Grimes · Coming soon</div>
+<audio id="tape" src="loops/falbonauts-bunnys-at-sundown-under-my-tongue.mp3?v=20261230" loop preload="auto"></audio>
+<div id="oracle-caption"><a id="footer-bandcamp" href="https://thefalbonauts505.bandcamp.com/track/bunnys-at-sundown-live-at-shangri-nah" target="_blank" rel="noopener">The Falbonauts — Bunny's at Sundown (Live at Shangri-Nah)</a></div>
 <script>
 (function(){
-var SIDE_B_AT=220.913014;
-/* Top rotary knob on the right of the mini-TV, measured on the 1920x1080 Oracles Clip 01 frame */
-var SRC_W=1920,SRC_H=1080,RING_X=1690,RING_Y=393,RING_R=76,HIT_R=88;
+var SIDE_B_AT=257.365;
+/* Rim of the foreground glass, measured on the 1440x1440 Bunny's at Sundown frame */
+var SRC_W=1440,SRC_H=1440,RING_X=931,RING_Y=1000,RING_R=76,HIT_R=88;
 var bg=document.getElementById("bg");
 var ring=document.getElementById("bandcamp-ring");
 var tape=document.getElementById("tape");
 var caption=document.getElementById("oracle-caption");
+var footerLink=document.getElementById("footer-bandcamp");
 
 /* rendered box of the object-fit:cover, object-position:50% 100% video */
 function place(){
@@ -80,6 +82,8 @@ if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}
 tryAuto();
 
 function onRing(ev){
+var ft=ev&&ev.target;
+if(ft&&(ft===footerLink||footerLink.contains(ft)))return true;
 var t=ev&&ev.target;
 if(t&&(t===ring||ring.contains(t)))return true;
 if(ev&&typeof ev.clientX==="number"){var b=ring.getBoundingClientRect();
@@ -88,6 +92,7 @@ return false;
 }
 ["pointerdown","touchstart","mousedown"].forEach(function(e){ring.addEventListener(e,function(ev){ev.stopPropagation();});});
 ring.addEventListener("click",function(ev){ev.stopPropagation();});
+footerLink.addEventListener("click",function(ev){ev.stopPropagation();});
 
 var last=0;
 function tap(ev){
@@ -102,7 +107,7 @@ tape.pause();
 }
 }
 document.addEventListener("click",tap);
-document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring)return;ev.preventDefault();tap(ev);}});
+document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring||document.activeElement===footerLink)return;ev.preventDefault();tap(ev);}});
 })();
 </script>
 </body></html>
