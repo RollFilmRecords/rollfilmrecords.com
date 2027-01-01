@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roll Film Records</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rollfilmrecords.com/">
+<meta property="og:title" content="Roll Film Records">
+<meta property="og:description" content="Roll Film Records">
+<meta property="og:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roll Film Records">
+<meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#v{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;display:block;background:#000}
+#hint{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;color:rgba(255,255,255,.34);font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;pointer-events:none;opacity:0;transition:opacity .35s;z-index:2}
+#hint.on{opacity:1}
+audio{display:none}
+</style>
+</head><body>
+<video id="v" src="/loops/christmas-in-prison-silent.mp4" loop muted playsinline preload="auto" disablepictureinpicture></video>
+<audio id="a" src="/loops/coal-frangelico-myrrh-full-album.mp3" loop preload="auto"></audio>
+<div id="hint">tap for sound</div>
+<script>
+(function(){
+var v=document.getElementById("v");
+var a=document.getElementById("a");
+var hint=document.getElementById("hint");
+var soundOn=false;
+var hintGone=false;
+var vStart=null, vPlaced=false;
+var aStart=null, aPlaced=false;
+
+function placeVideo(){
+var d=v.duration;
+if(vPlaced||!d||!isFinite(d))return;
+if(vStart===null)vStart=Math.random()*d;
+try{v.currentTime=vStart;}catch(e){}
+}
+function confirmVideo(){
+if(vPlaced||vStart===null)return;
+if(Math.abs(v.currentTime-vStart)<1.25)vPlaced=true;
+else placeVideo();
+}
+function placeAudio(){
+var d=a.duration;
+if(aPlaced||!d||!isFinite(d))return;
+if(aStart===null)aStart=Math.random()*d;
+try{a.currentTime=aStart;}catch(e){}
+}
+function confirmAudio(){
+if(aPlaced||aStart===null)return;
+if(Math.abs(a.currentTime-aStart)<1.5)aPlaced=true;
+else placeAudio();
+}
+function showHint(on){
+if(hintGone){hint.classList.remove("on");return;}
+hint.classList.toggle("on",!!on);
+}
+function hideHintForever(){hintGone=true;hint.classList.remove("on");}
+
+function keepVideo(){
+v.muted=true;
+if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+}
+function startMuted(){
+keepVideo();
+showHint(true);
+}
+function trySound(){
+if(!aPlaced)placeAudio();
+var p=a.play();
+if(p&&p.then){
+p.then(function(){soundOn=true;hideHintForever();}).catch(function(){startMuted();});
+}else{soundOn=true;hideHintForever();}
+}
+
+v.addEventListener("loadedmetadata",placeVideo);
+v.addEventListener("seeked",function(){confirmVideo();keepVideo();});
+v.addEventListener("canplay",function(){if(!vPlaced)placeVideo();keepVideo();});
+if(v.readyState>=1)placeVideo();
+keepVideo();
+
+a.addEventListener("loadedmetadata",function(){placeAudio();trySound();});
+a.addEventListener("seeked",confirmAudio);
+a.addEventListener("canplay",function(){if(!aPlaced)placeAudio();});
+if(a.readyState>=1){placeAudio();trySound();}
+setTimeout(function(){if(!aPlaced)placeAudio();if(!soundOn)trySound();},1800);
+
+var last=0;
+function tap(){
+var now=Date.now();if(now-last<280)return;last=now;
+keepVideo();
+if(!soundOn){
+if(!aPlaced)placeAudio();
+var p=a.play();
+if(p&&p.then){
+p.then(function(){soundOn=true;hideHintForever();}).catch(function(){});
+}else{soundOn=true;hideHintForever();}
+return;
+}
+if(a.paused){var q=a.play();if(q&&q.catch)q.catch(function(){});}
+else a.pause();
+}
+document.addEventListener("click",tap);
+document.addEventListener("keydown",function(ev){
+if(ev.key===" "||ev.code==="Space"){ev.preventDefault();tap();}
+});
+})();
+</script>
+</body></html>

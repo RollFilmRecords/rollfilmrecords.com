@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roll Film Records</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rollfilmrecords.com/">
+<meta property="og:title" content="Roll Film Records">
+<meta property="og:description" content="Roll Film Records">
+<meta property="og:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<meta property="og:image:width" content="931">
+<meta property="og:image:height" content="931">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roll Film Records">
+<meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<link rel="preload" href="/loops/dp-lcc-loop-pos.mp4" as="video" type="video/mp4">
+<link rel="preload" href="/loops/dp-lcc-loop-neg.mp4" as="video" type="video/mp4">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default;color:#bbb;font-family:Helvetica,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.stage{position:relative;width:min(100vw,calc((100vh - 64px) * 1920 / 1742),900px);width:min(100vw,calc((100dvh - 64px) * 1920 / 1742),900px);aspect-ratio:1920/1742;background:#000}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none;transition:none}
+#pos{opacity:1;z-index:2}
+#neg{opacity:0;z-index:1}
+.stage.neg #pos{opacity:0}
+.stage.neg #neg{opacity:1}
+audio{width:min(92vw,520px);height:36px}
+</style>
+</head><body>
+<div class="stage" id="stage">
+<video id="pos" src="/loops/dp-lcc-loop-pos.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+<video id="neg" src="/loops/dp-lcc-loop-neg.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+</div>
+<audio id="a" src="/loops/dp-lcc-side-a.mp3" controls preload="auto"></audio>
+<script>
+(function(){
+var stage=document.getElementById("stage");
+var pos=document.getElementById("pos"),neg=document.getElementById("neg");
+var a=document.getElementById("a");
+[pos,neg].forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
+v.addEventListener("ended",function(){v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});});});
+function sync(){
+var d=a.duration;if(!d||!isFinite(d))return;
+var wantNeg=a.currentTime>=d/2;
+stage.classList.toggle("neg",wantNeg);
+}
+["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){a.addEventListener(e,sync);});
+setInterval(sync,200);
+var started=false,last=0;
+function toggle(ev){
+if(ev&&ev.target&&(ev.target===a||a.contains(ev.target)))return;
+var now=Date.now();if(now-last<350)return;last=now;
+if(!started&&a.paused){var q=a.play();if(q&&q.then){q.then(function(){started=true;}).catch(function(){});}else{started=true;}return;}
+if(a.paused){var r=a.play();if(r&&r.catch)r.catch(function(){});}else{a.pause();}
+}
+["pointerdown","touchstart","click"].forEach(function(e){document.addEventListener(e,toggle,true);});
+document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();toggle(ev);}},true);
+})();
+</script>
+</body></html>

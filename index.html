@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Roll Film Records</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rollfilmrecords.com/">
@@ -12,32 +12,606 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Roll Film Records">
 <meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
-<link rel="preload" href="loops/flying-v.mp4" as="video" type="video/mp4">
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover}#b{visibility:hidden}#site-contact{position:fixed;left:12px;bottom:10px;z-index:5;text-align:left;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:10px;letter-spacing:0.08em;color:rgba(245,240,232,0.58)}#site-contact a{color:inherit;text-decoration:none}</style>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.rel{position:fixed;inset:0;display:none;overflow:hidden;background:#000}
+.rel.on{display:block}
+.rel video{pointer-events:none}
+audio{display:none}
+
+/* persistent contact line, bottom-left, on through every release */
+#site-contact{position:fixed;left:12px;bottom:10px;z-index:50;text-align:left;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:10px;letter-spacing:0.08em;color:rgba(245,240,232,0.58);transition:color .3s ease}
+#site-contact a{color:inherit;text-decoration:none}
+#site-contact.neg{color:rgba(10,15,23,0.62)}
+#site-contact.lift{bottom:34px}
+
+/* 1 flying V mixtape */
+#r-fv video{position:absolute;inset:0;width:100vw;height:100vh;object-fit:cover}
+#r-fv .hid{visibility:hidden}
+
+/* 2 Zool */
+#r-zool video{position:absolute;inset:0;width:100vw;height:100vh;object-fit:cover}
+
+/* 3 Greenbrier */
+#r-gb video{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;background:#000}
+#r-gb .hid{visibility:hidden}
+@media (orientation:landscape){#r-gb video{object-fit:contain}}
+
+/* 4 Turkey Days */
+#r-td{display:none;align-items:center;justify-content:center}
+#r-td.on{display:flex}
+#r-td svg.fx{position:absolute;width:0;height:0;pointer-events:none}
+#r-td video{display:block;width:min(100vw,100vh,900px);width:min(100vw,100dvh,900px);max-height:100vh;max-height:100dvh;aspect-ratio:1170/1162;object-fit:contain;background:#000;transition:filter .4s ease}
+#r-td video.p1{filter:invert(1) grayscale(1) contrast(1.25)}
+#r-td video.p2{filter:invert(1)}
+#r-td video.p3{filter:url(#inv-blue)}
+#r-td video.p4{filter:invert(1) sepia(1)}
+
+/* 5 Mercy Bangs F.M.K. */
+#r-fmk{display:none;align-items:center;justify-content:center}
+#r-fmk.on{display:flex}
+#r-fmk video{display:block;width:min(100vw,100vh,900px);width:min(100vw,100dvh,900px);max-height:100vh;max-height:100dvh;aspect-ratio:1/1;object-fit:contain;background:#000}
+
+/* 6 Lord Calvert's Cave */
+#r-lcc{display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#bbb;font-family:Helvetica,Arial,sans-serif}
+#r-lcc.on{display:flex}
+#r-lcc .stage{position:relative;width:min(100vw,calc((100vh - 64px) * 1920 / 1742),900px);width:min(100vw,calc((100dvh - 64px) * 1920 / 1742),900px);aspect-ratio:1920/1742;background:#000}
+#r-lcc .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;transition:none}
+#r-lcc #lcc-pos{opacity:1;z-index:2}
+#r-lcc #lcc-neg{opacity:0;z-index:1}
+#r-lcc .stage.neg #lcc-pos{opacity:0}
+#r-lcc .stage.neg #lcc-neg{opacity:1}
+#r-lcc .ctl{display:block;width:min(92vw,520px);height:36px;pointer-events:none}
+
+/* 7 Foosland */
+#r-fs{color:#bbb;font-family:Helvetica,Arial,sans-serif}
+#r-fs .bg{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;z-index:0;background:#000;pointer-events:none}
+#r-fs .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:blur(28px) brightness(0.72);pointer-events:none}
+#r-fs #fs-bgpos{opacity:1;z-index:1}
+#r-fs #fs-bgneg{opacity:0;z-index:0}
+#r-fs.neg #fs-bgpos{opacity:0}
+#r-fs.neg #fs-bgneg{opacity:1}
+#r-fs.neg .bg{background:#fff}
+#r-fs .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,100vh);width:min(100vw,100dvh);height:min(100vw,100vh);height:min(100vw,100dvh);z-index:2;background:#000;container-type:inline-size}
+#r-fs .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;transition:none}
+#r-fs #fs-pos{opacity:1;z-index:2}
+#r-fs #fs-neg{opacity:0;z-index:1}
+#r-fs .stage.neg #fs-pos{opacity:0}
+#r-fs .stage.neg #fs-neg{opacity:1}
+#r-fs .stage.neg{background:#fff}
+#r-fs #fs-lyrics{position:absolute;left:6%;right:6%;top:4.5%;z-index:5;pointer-events:none;text-align:center;font-family:"Courier New",Courier,"Nimbus Mono PS",monospace;font-size:2.5cqw;line-height:1.5;letter-spacing:.02em;color:rgba(38,58,66,.78)}
+#r-fs .stage.neg #fs-lyrics{color:rgba(217,197,189,.8)}
+#r-fs .ctl{display:block;pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom));width:min(92vw,520px);height:36px;z-index:15}
+#r-fs #fs-horizon{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:20;pointer-events:none;padding-bottom:env(safe-area-inset-bottom)}
+#r-fs #fs-horizon .line{position:absolute;left:0;right:0;bottom:20px;height:2px;background:#1b2a2e;box-shadow:0 0 3px rgba(255,255,255,.35)}
+#r-fs #fs-horizon .menu{position:absolute;left:14px;bottom:3px;font-family:"Courier New",Courier,monospace;font-size:11px;letter-spacing:.14em;color:#142226;text-shadow:0 0 3px rgba(255,255,255,.55),0 0 1px rgba(255,255,255,.6);white-space:nowrap}
+#r-fs.neg #fs-horizon .line{background:#efe3df;box-shadow:0 0 3px rgba(0,0,0,.45)}
+#r-fs.neg #fs-horizon .menu{color:#f1e8e4;text-shadow:0 0 3px rgba(0,0,0,.7),0 0 1px rgba(0,0,0,.7)}
+#r-fs #fs-horizon .menu span{opacity:0;transition:opacity .12s steps(2,end);margin-right:1.3em}
+#r-fs #fs-horizon .menu span.on{opacity:1}
+#r-fs #fs-datestamp{position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom));z-index:21;pointer-events:none;font-family:"Courier New",Courier,monospace;font-size:8px;letter-spacing:.08em;color:#142226;text-shadow:0 0 3px rgba(255,255,255,.55);opacity:0;transition:opacity .6s ease}
+#r-fs.neg #fs-datestamp{color:#f1e8e4;text-shadow:0 0 3px rgba(0,0,0,.7)}
+#r-fs #fs-datestamp.on{opacity:.9}
+
+/* 8 Ernest Goes to the Greek Islands */
+#r-ern{background:#0a0d0f;color:rgba(214,226,224,.62)}
+#r-ern .wrap{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#0a0d0f}
+#r-ern .stage{position:relative;width:min(100vh,100vw);height:min(100vh,100vw);width:min(100dvh,100vw);height:min(100dvh,100vw);background:#000;overflow:hidden}
+#r-ern .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;transition:opacity 1.2s ease}
+#r-ern #ern-still{opacity:1;z-index:2}
+#r-ern #ern-map{opacity:0;z-index:1}
+#r-ern .stage.map #ern-still{opacity:0}
+#r-ern .stage.map #ern-map{opacity:1}
+#r-ern .stage.neg video{filter:invert(1)}
+#r-ern .hot{position:absolute;right:0;bottom:0;width:16%;height:16%;z-index:6;display:block;background:transparent;border:0;outline:none;box-shadow:none;padding:0;margin:0;cursor:default;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-appearance:none;appearance:none}
+#r-ern .notes{font-family:"Courier New",Courier,"Nimbus Mono PS",monospace;font-size:clamp(9px,1.05vw,13px);line-height:1.55;letter-spacing:.06em;padding:0 clamp(10px,2.2vw,40px);box-sizing:border-box;min-width:0}
+#r-ern .left{text-align:right;justify-self:end;width:100%}
+#r-ern .right{text-align:left;justify-self:start;width:100%}
+#r-ern .artist{color:rgba(214,226,224,.38);text-transform:lowercase}
+#r-ern .album{color:rgba(214,226,224,.62);margin-bottom:1.6em}
+#r-ern .side{color:rgba(214,226,224,.38);text-transform:lowercase;letter-spacing:.18em;font-size:.85em}
+#r-ern .now{color:rgba(236,244,240,.95);margin-top:.2em;transition:color .6s ease}
+#r-ern .det{color:rgba(214,226,224,.38);margin-bottom:1.4em}
+#r-ern .det b{display:block;font-weight:400;color:rgba(214,226,224,.62)}
+#r-ern ol.tl{list-style:none;margin:0;padding:0}
+#r-ern ol.tl li{margin:0}
+#r-ern ol.tl .sh{color:rgba(214,226,224,.38);text-transform:lowercase;letter-spacing:.18em;font-size:.85em;margin:.9em 0 .15em}
+#r-ern ol.tl .ti{display:block;color:rgba(214,226,224,.62);transition:color .6s ease;white-space:normal;max-width:100%;padding-left:1.9em;text-indent:-1.9em}
+#r-ern ol.tl .ti .n{color:rgba(214,226,224,.38);display:inline-block;width:1.9em}
+#r-ern ol.tl li.on .ti,#r-ern ol.tl li.on .ti .n{color:rgba(236,244,240,.95)}
+@media (orientation:portrait){
+#r-ern{overflow:auto}
+#r-ern .wrap{position:static;display:flex;flex-direction:column;align-items:stretch;min-height:100%}
+#r-ern .stage{width:100vw;height:100vw}
+#r-ern .notes{padding:18px 20px 0;text-align:left;font-size:12px}
+#r-ern .right{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#r-ern .stage{order:0}#r-ern .left{order:1}#r-ern .right{order:2}
+}
+
+/* TV-loop releases: pie rhymes, orchestra chiptune, birds, bicycle, oracles, bunny's */
+.tv video.bgv{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center bottom;background:#000;display:block}
+.tv video.bgv.neg{filter:invert(1)}
+.tv .cap{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:clamp(11px,1.3vw,13px);letter-spacing:0.08em;color:rgba(245,240,232,0.82);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);pointer-events:none;z-index:4;white-space:nowrap}
+.tv .cap.neg{filter:invert(1)}
+#r-bun .cap{bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:6;white-space:normal;box-sizing:border-box;padding:0 12px;overflow-wrap:anywhere}
+
+/* Christmas in Prison */
+#r-xm video{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;display:block;background:#000}
+#r-xm #xm-hint{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;color:rgba(255,255,255,.34);font:11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;pointer-events:none;opacity:0;transition:opacity .35s;z-index:2}
+#r-xm #xm-hint.on{opacity:1}
+</style>
 </head><body>
-<video id="a" src="loops/flying-v.mp4" autoplay muted loop playsinline preload="auto"></video>
-<video id="b" src="loops/flying-v-back-half-neg.mp4" muted loop playsinline preload="auto"></video>
-<video id="c" src="loops/ernest-loop-2.mp4" muted loop playsinline preload="auto" style="visibility:hidden"></video>
-<video id="d" src="loops/ernest-rev-neg.mp4" muted loop playsinline preload="auto" style="visibility:hidden"></video>
-<!-- persistent contact line — keep on every release -->
-<div id="site-contact"><a id="site-contact-link" href="mailto:dethpony@rollfilmrecords.com" onclick="event.stopPropagation()">dethpony@rollfilmrecords.com</a></div>
-<audio id="s1" src="loops/box-12min.mp3" preload="auto"></audio>
-<audio id="s2" src="loops/zool-12min.mp3" preload="auto"></audio>
-<audio id="s3" src="loops/ernest-album.mp3" preload="auto"></audio>
-<audio id="s4" src="loops/block4-album.mp3" preload="auto"></audio>
+
+<!-- 1 flying V mixtape -->
+<section class="rel" id="r-fv">
+<video id="fv-a" src="loops/flying-v.mp4" muted loop playsinline preload="auto"></video>
+<video id="fv-b" class="hid" src="loops/flying-v-back-half-neg.mp4" muted loop playsinline preload="auto"></video>
+<video id="fv-c" class="hid" src="loops/ernest-loop-2.mp4" muted loop playsinline preload="auto"></video>
+<video id="fv-d" class="hid" src="loops/ernest-rev-neg.mp4" muted loop playsinline preload="auto"></video>
+</section>
+
+<!-- 2 Zool -->
+<section class="rel" id="r-zool">
+<video id="zool-v" src="loops/dp-zool-glitch-12min.mp4" muted loop playsinline preload="auto"></video>
+</section>
+
+<!-- 3 Greenbrier -->
+<section class="rel" id="r-gb">
+<video id="gb-a" src="loops/greenbrier-1-patterns-apart.mp4" muted playsinline preload="auto"></video>
+<video id="gb-b" class="hid" src="loops/greenbrier-2-patterns-apart-myth-dreams.mp4" muted playsinline preload="auto"></video>
+</section>
+
+<!-- 4 Turkey Days -->
+<section class="rel" id="r-td">
+<svg class="fx" aria-hidden="true">
+  <defs>
+    <filter id="inv-blue" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="-0.722 0 0 0 0.722  0 -0.863 0 0 0.863  0 0 -1 0 1  0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
+<video id="td-v" src="loops/dp-gnome-dance-24s.mp4" muted loop playsinline preload="auto" poster="loops/dp-noggincrush-turkey-days.png"></video>
+</section>
+
+<!-- 5 Mercy Bangs F.M.K. -->
+<section class="rel" id="r-fmk">
+<video id="fmk-v" src="loops/dp-fmk-block-positive.mp4" muted loop playsinline preload="auto"></video>
+</section>
+
+<!-- 6 Lord Calvert's Cave -->
+<section class="rel" id="r-lcc">
+<div class="stage" id="lcc-stage">
+<video id="lcc-pos" src="loops/dp-lcc-loop-pos.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
+<video id="lcc-neg" src="loops/dp-lcc-loop-neg.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
+</div>
+<audio id="lcc-ctl" class="ctl" controls preload="none" tabindex="-1" aria-hidden="true"></audio>
+</section>
+
+<!-- 7 Foosland -->
+<section class="rel" id="r-fs">
+<div class="bg" aria-hidden="true">
+<video id="fs-bgpos" src="loops/dp-foosland-pos.mp4" muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+<video id="fs-bgneg" src="loops/dp-foosland-neg.mp4" muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+</div>
+<div class="stage" id="fs-stage">
+<video id="fs-pos" src="loops/dp-foosland-pos.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
+<video id="fs-neg" src="loops/dp-foosland-neg.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
+<div id="fs-lyrics" aria-hidden="false"></div>
+</div>
+<audio id="fs-ctl" class="ctl" controls preload="none" tabindex="-1" aria-hidden="true"></audio>
+<div id="fs-horizon" aria-label="Roll Film Records"><div class="line"></div><div class="menu" id="fs-menu"></div></div>
+<div id="fs-datestamp">dec 19, 2026</div>
+</section>
+
+<!-- 8 Ernest Goes to the Greek Islands -->
+<section class="rel" id="r-ern">
+<div class="wrap">
+<div class="notes left" id="ern-left">
+<div class="artist">icarus syndrome</div>
+<div class="album">Ernest Goes to the Greek Islands</div>
+<div class="side" id="ern-side">side a</div>
+<div class="now" id="ern-now">Rutherford Meets Echo</div>
+</div>
+<div class="stage" id="ern-stage">
+<video id="ern-still" src="loops/ernest-loop-A-still-glass.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
+<video id="ern-map" src="loops/ernest-loop-C-aegean-map.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
+<button id="ern-flip" class="hot" type="button" aria-label="Inside map" tabindex="-1"></button>
+</div>
+<div class="notes right" id="ern-right">
+<div class="det"><b>FDRL004</b>12-track cassette<br>34:17</div>
+<ol class="tl" id="ern-tl"></ol>
+</div>
+</div>
+</section>
+
+<!-- 9 Pie Rhymes -->
+<section class="rel tv" id="r-pie"><video id="pie-bg" class="bgv" src="loops/tv-sparkle-loop.mp4" loop muted playsinline preload="auto" disablepictureinpicture></video></section>
+
+<!-- 10 Christmas in Prison -->
+<section class="rel" id="r-xm">
+<video id="xm-v" src="loops/christmas-in-prison-silent.mp4" loop muted playsinline preload="auto" disablepictureinpicture></video>
+<div id="xm-hint">tap for sound</div>
+</section>
+
+<!-- 11 An Orchestra of Birds (chiptune) -->
+<section class="rel tv" id="r-oob"><video id="oob-bg" class="bgv" src="loops/tv-sparkle-loop.mp4" loop muted playsinline preload="auto" disablepictureinpicture></video></section>
+
+<!-- 12 birds (original + chiptune) -->
+<section class="rel tv" id="r-birds"><video id="birds-bg" class="bgv" src="loops/tv-sparkle-loop.mp4" loop muted playsinline preload="auto" disablepictureinpicture></video></section>
+
+<!-- 13 Bicycle Day Recital / Roads &amp; Radios -->
+<section class="rel tv" id="r-bd"><video id="bd-bg" class="bgv" src="loops/saguaro-mini-crt-loop.mp4?v=20261227" loop muted playsinline preload="auto" disablepictureinpicture></video></section>
+
+<!-- 14 Oracles: The Body Electric / Cassiasado -->
+<section class="rel tv" id="r-obe"><video id="obe-bg" class="bgv" src="loops/oracles-clip-01-loop.mp4?v=20261228" loop muted playsinline preload="auto" disablepictureinpicture></video>
+<div class="cap" id="obe-cap">The Oracles — Optimus Grimes · Coming soon</div></section>
+
+<!-- 15 Oracles: Montana / Elly -->
+<section class="rel tv" id="r-ome"><video id="ome-bg" class="bgv" src="loops/oracles-clip-01-loop.mp4?v=20261228" loop muted playsinline preload="auto" disablepictureinpicture></video>
+<div class="cap" id="ome-cap">The Oracles — Optimus Grimes · Coming soon</div></section>
+
+<!-- 16 Falbonauts: Bunny's at Sundown / Under My Tongue -->
+<section class="rel tv" id="r-bun"><video id="bun-bg" class="bgv" src="loops/falbonauts-bunnys-at-sundown-loop.mp4?v=20261230" loop muted playsinline preload="auto" disablepictureinpicture></video>
+<div class="cap" id="bun-cap"><span>The Falbonauts — Bunny's at Sundown (Live at Shangri-Nah)</span></div></section>
+
+<!-- persistent contact line: the only link -->
+<div id="site-contact"><a id="site-contact-link" href="mailto:dethpony@rollfilmrecords.com">dethpony@rollfilmrecords.com</a></div>
+
+<div id="audio-pool" hidden></div>
 <script>
 (function(){
-var A=document.getElementById("a"),B=document.getElementById("b"),S1=document.getElementById("s1"),S2=document.getElementById("s2"),C=document.getElementById("c"),S3=document.getElementById("s3"),D=document.getElementById("d"),S4=document.getElementById("s4"),go=false;
-A.muted=true;B.muted=true;C.muted=true;D.muted=true;var p=A.play();if(p&&p.catch)p.catch(function(){});
-function swap(from,to){try{to.currentTime=0;}catch(e){}var q=to.play();if(q&&q.catch)q.catch(function(){});to.style.visibility="visible";from.style.visibility="hidden";from.pause();}
-function next(from,to,snd){swap(from,to);try{snd.currentTime=0;}catch(e){}snd.play();}
-S1.addEventListener("ended",function(){next(A,B,S2);});
-S2.addEventListener("ended",function(){next(B,C,S3);});
-S3.addEventListener("ended",function(){next(C,D,S4);});
-S4.addEventListener("ended",function(){next(D,A,S1);});
-var ev=["pointerdown","click","touchstart","keydown"];
-function start(){if(go)return;var q=S1.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}
-ev.forEach(function(e){document.addEventListener(e,start,true);});
+"use strict";
+/* Roll Film radio rotation: clock-synced broadcast.
+   Position = (wall clock - epoch) mod total length of all releases. */
+var EPOCH = Date.parse("2027-01-01T00:00:00-06:00");
+var L = "loops/";
+var REL = [
+ {id:"fv",  segs:[[L+"box-12min.mp3",720.024000],[L+"zool-12min.mp3",720.039184],[L+"ernest-album.mp3",835.056327],[L+"block4-album.mp3",1057.828571]]},
+ {id:"zool",segs:[[L+"dp-zool-12min.mp3",722.860408]]},
+ {id:"gb",  segs:[[null,120.416667],[null,221.656009]], video:true},
+ {id:"td",  segs:[[L+"dp-turkey-days-01-how-i-learned-magic.mp3",131.232],[L+"dp-turkey-days-02-pockets-of-time.mp3",43.056],[L+"dp-turkey-days-03-human-zoo.mp3",174.024],[L+"dp-turkey-days-04-oceans-of-blood.mp3",244.392],[L+"dp-turkey-days-05-everyone-i-know-are-ghosts.mp3",117.432],[L+"dp-turkey-days-06-shes-beyond.mp3",54.648]]},
+ {id:"fmk", segs:[[L+"fmk-audio/dp-fmk-01-chocolate-heartburn.mp3",139.389388],[L+"fmk-audio/dp-fmk-02-never-enough.mp3",140.042449],[L+"fmk-audio/dp-fmk-03-threehab.mp3",220.029388],[L+"fmk-audio/dp-fmk-04-whiplash.mp3",81.972245],[L+"fmk-audio/dp-fmk-05-stay-down.mp3",203.520000],[L+"fmk-audio/dp-fmk-06-kings-meds.mp3",180.035918],[L+"fmk-audio/dp-fmk-07-bonzo-goes-to-bangtown.mp3",155.559184],[L+"fmk-audio/dp-fmk-08-old-balls.mp3",96.470204],[L+"fmk-audio/dp-fmk-09-scarf-nojacket.mp3",173.740408],[L+"fmk-audio/dp-fmk-10-quality-of-life.mp3",129.097143],[L+"fmk-audio/dp-fmk-11-dance-to-the-radio.mp3",161.802449]]},
+ {id:"lcc", segs:[[L+"dp-lcc-side-a.mp3",1421.897143]]},
+ {id:"fs",  segs:[[L+"dp-foosland-innerweaved-bad-gravity.mp3",551.131429]]},
+ {id:"ern", segs:[[L+"ernest-full-album.mp3",2056.855510]]},
+ {id:"pie", segs:[[L+"pie-rhymes-full-tape.mp3",2808.999184]]},
+ {id:"xm",  segs:[[L+"coal-frangelico-myrrh-full-album.mp3",2640.901224]]},
+ {id:"oob", segs:[[L+"orchestra-of-birds-chiptune-full-album.mp3",907.598367]]},
+ {id:"birds",segs:[[L+"birds-original-and-chiptune.mp3",520.411429]]},
+ {id:"bd",  segs:[[L+"bicycle-day-recital-roads-and-radios.mp3",552.333061]]},
+ {id:"obe", segs:[[L+"oracles-body-electric-cassiasado.mp3",594.886531]]},
+ {id:"ome", segs:[[L+"oracles-montana-elly.mp3",460.094694]]},
+ {id:"bun", segs:[[L+"falbonauts-bunnys-at-sundown-under-my-tongue.mp3",486.556735]]}
+];
+var TOTAL = 0;
+REL.forEach(function(r){
+  r.start = TOTAL; r.dur = 0;
+  r.segs.forEach(function(s){ s[2] = r.dur; r.dur += s[1]; });
+  TOTAL += r.dur;
+  r.el = document.getElementById("r-" + r.id);
+});
+
+/* debug helpers (testing only): ?radioAt=<sec into rotation> [&radioSpeed=N] [&radioFreeze=1] */
+var Q = new URLSearchParams(location.search);
+var dbgAt = Q.has("radioAt") ? parseFloat(Q.get("radioAt")) : null;
+var speed = Q.has("radioSpeed") ? (parseFloat(Q.get("radioSpeed")) || 1) : 1;
+var freeze = Q.get("radioFreeze") === "1";
+var skew = 0; /* server clock minus local clock, ms */
+var t0 = Date.now();
+function wall(){ return Date.now() + skew; }
+function pos(){
+  var p;
+  if (dbgAt !== null && isFinite(dbgAt)) p = dbgAt + (freeze ? 0 : (Date.now() - t0) / 1000 * speed);
+  else p = (wall() - EPOCH) / 1000;
+  p = p % TOTAL; if (p < 0) p += TOTAL;
+  return p;
+}
+function locate(p){
+  var i = 0;
+  for (var k = 0; k < REL.length; k++) { if (p >= REL[k].start && p < REL[k].start + REL[k].dur) { i = k; break; } }
+  var r = REL[i], off = p - r.start, si = 0;
+  for (var j = 0; j < r.segs.length; j++) { if (off >= r.segs[j][2]) si = j; }
+  return {i:i, r:r, off:off, si:si, soff:off - r.segs[si][2]};
+}
+
+/* server time so every visitor shares one clock even if their device clock is off */
+try {
+  fetch(location.pathname + "?clock=" + Date.now(), {method:"HEAD", cache:"no-store"}).then(function(res){
+    var d = res.headers.get("date"); if (!d) return;
+    var s = Date.parse(d); if (!isFinite(s)) return;
+    var mid = Date.now();
+    skew = (s + 500) - mid; /* Date header has 1 s resolution */
+  }).catch(function(){});
+} catch (e) {}
+
+function $(id){ return document.getElementById(id); }
+function play(m){ if (!m) return null; var q = m.play(); if (q && q.catch) q.catch(function(){}); return q; }
+function seek(m, t){ try { if (isFinite(t) && t >= 0) m.currentTime = t; } catch (e) {} }
+
+/* ---------- audio pool: one persistent <audio> per file, all unlocked by the first tap ---------- */
+var pool = {}, poolEl = $("audio-pool");
+REL.forEach(function(r){ if (r.video) return; r.segs.forEach(function(s){
+  if (pool[s[0]]) return;
+  var a = document.createElement("audio");
+  a.preload = "none"; a.setAttribute("playsinline", "");
+  poolEl.appendChild(a); pool[s[0]] = a;
+  if (speed !== 1) a.playbackRate = Math.min(speed, 16);
+}); });
+var gbA = $("gb-a"), gbB = $("gb-b");
+
+var sound = false, cur = null, curKey = null, curMedia = null, lastSwitch = 0;
+
+function mediaFor(loc){
+  var r = loc.r;
+  if (r.video) return loc.si === 0 ? gbA : gbB;
+  return pool[r.segs[loc.si][0]];
+}
+function keyFor(loc){ return loc.i + ":" + loc.si; }
+
+function stopMedia(m){ if (!m) return; try { m.pause(); } catch (e) {} if (m.tagName === "VIDEO") m.muted = true; }
+
+function startCurrent(loc, force){
+  var m = mediaFor(loc), key = keyFor(loc);
+  if (curMedia && curMedia !== m) stopMedia(curMedia);
+  if (m.tagName === "VIDEO") { gbA.muted = !(sound && m === gbA); gbB.muted = !(sound && m === gbB); }
+  if (m.preload !== "auto") { m.preload = "auto"; }
+  if (!m.getAttribute("src")) { m.setAttribute("src", m === gbA || m === gbB ? "" : loc.r.segs[loc.si][0]); }
+  var want = loc.soff;
+  if (m.readyState >= 1) { if (force || Math.abs(m.currentTime - want) > 0.35) seek(m, want); }
+  else { m.addEventListener("loadedmetadata", function once(){ m.removeEventListener("loadedmetadata", once); var l2 = locate(pos()); if (keyFor(l2) === key) seek(m, l2.soff); }, false); try { m.load(); } catch (e) {} }
+  if (speed !== 1) { try { m.playbackRate = Math.min(speed, 16); } catch (e) {} }
+  curMedia = m; curKey = key;
+  if (sound) play(m);
+}
+
+/* ---------- visuals ---------- */
+var vids = {};
+function V(id){ if (!vids[id]) vids[id] = $(id); return vids[id]; }
+function show(v){ v.classList.remove("hid"); v.style.visibility = "visible"; }
+function hide(v){ v.style.visibility = "hidden"; try { v.pause(); } catch (e) {} }
+function runVid(v, target, loop){
+  if (!v) return;
+  v.muted = true;
+  if (v.readyState >= 1) {
+    var d = v.duration, t = target;
+    if (loop && d && isFinite(d)) t = target % d;
+    if (d && isFinite(d) && t > d - 0.05) t = Math.max(0, d - 0.05);
+    if (Math.abs(v.currentTime - t) > 0.7) seek(v, t);
+  } else if (!v._wait) {
+    v._wait = true;
+    v.addEventListener("loadedmetadata", function(){ v._wait = false; tick(); }, false);
+  }
+  if (speed !== 1) { try { v.playbackRate = Math.min(speed, 16); } catch (e) {} }
+  if (v.paused) play(v);
+}
+function pauseAll(sec){ Array.prototype.forEach.call(sec.querySelectorAll("video"), function(v){ try { v.pause(); } catch (e) {} }); }
+
+var fvIds = ["fv-a","fv-b","fv-c","fv-d"];
+var tdStates = ["","p1","p2","p3","p4"];
+var FMK_A = L+"dp-fmk-block-positive.mp4", FMK_B = L+"dp-fmk-block-negative.mp4";
+
+/* Foosland menu + shutter */
+var FS_MENU = [[2,"Roll"],[9,"Film"],[16,"Records"],[150,"bands"],[300,"music"],[430,"videos"]];
+FS_MENU.forEach(function(M){ var s = document.createElement("span"); s.textContent = M[1]; $("fs-menu").appendChild(s); });
+var fsShown = -1, actx = null, noiseBuf = null;
+function audioCtx(){
+  if (!actx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C();
+    var n = Math.floor(actx.sampleRate * 0.06); noiseBuf = actx.createBuffer(1, n, actx.sampleRate); var ch = noiseBuf.getChannelData(0);
+    for (var i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
+  if (actx.state === "suspended" && actx.resume) actx.resume();
+  return actx;
+}
+function click(t0, freq, gain){
+  var c = actx, src = c.createBufferSource(); src.buffer = noiseBuf;
+  var hp = c.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.value = freq; hp.Q.value = 1.1;
+  var g = c.createGain(); g.gain.setValueAtTime(gain, t0); g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.05);
+  src.connect(hp); hp.connect(g); g.connect(c.destination); src.start(t0); src.stop(t0 + 0.06);
+}
+function shutter(){ var c = audioCtx(); if (!c) return; var t = c.currentTime + 0.005; click(t, 3200, 0.22); click(t + 0.045, 2100, 0.16); }
+setInterval(function(){
+  if (!cur || cur.id !== "fs") return;
+  [[V("fs-pos"),V("fs-bgpos")],[V("fs-neg"),V("fs-bgneg")]].forEach(function(pair){
+    var m = pair[0], b = pair[1];
+    if (Math.abs((m.currentTime || 0) - (b.currentTime || 0)) > 0.12) seek(b, m.currentTime);
+  });
+}, 500);
+
+/* Ernest track list (display only; the broadcast can't be scrubbed) */
+var ERN = [
+[0.00,"Rutherford Meets Echo","A"],
+[74.29,"Borgnine On Naxos","A"],
+[208.43,"Che's Conquering of Ithica","A"],
+[354.44,"The Tubb Gorgons","A"],
+[496.13,"Ernestoic Ghosts of Delphi","A"],
+[843.26,"Schoedsack Shoots Dr. Cyclops","A"],
+[1036.29,"Ernst Paints the Dikteon Caves","B"],
+[1147.25,"Wading the Aegean With Frank","B"],
+[1409.18,"Dryadic Gallo","B"],
+[1574.59,"The Banks of Mykonos","B"],
+[1714.67,"Delos P. Worrell","B"],
+[1881.34,"Hey Vern, It's Ikaria","B"]];
+var ernItems = [];
+ERN.forEach(function(T, i){
+  if (i === 0 || i === 6) { var h = document.createElement("li"); h.className = "sh"; h.textContent = i === 0 ? "side a" : "side b"; $("ern-tl").appendChild(h); }
+  var li = document.createElement("li"), b = document.createElement("span"); b.className = "ti";
+  var n = document.createElement("span"); n.className = "n"; n.textContent = (i + 1) + ".";
+  b.appendChild(n); b.appendChild(document.createTextNode(T[1]));
+  li.appendChild(b); $("ern-tl").appendChild(li); ernItems.push(li);
+});
+(function(){
+  var flip = $("ern-flip"), stage = $("ern-stage"), lastFlip = 0;
+  function toggleMap(ev){ if (ev) { ev.preventDefault(); ev.stopPropagation(); } var now = Date.now(); if (now - lastFlip < 400) return; lastFlip = now; stage.classList.toggle("map"); }
+  flip.addEventListener("click", toggleMap);
+  flip.addEventListener("pointerup", function(ev){ if (ev.pointerType !== "mouse") toggleMap(ev); });
+})();
+
+/* decorative native controls on Lord Calvert's Cave and Foosland: mirror the broadcast, no interaction */
+function mirrorCtl(id, src, t, playing){
+  var c = $(id);
+  if (c.getAttribute("src") !== src) c.setAttribute("src", src);
+  if (c.readyState >= 1 && Math.abs(c.currentTime - t) > 1.0) seek(c, t);
+  if (playing && c.paused) play(c);
+  if (!playing && !c.paused) c.pause();
+}
+["lcc-ctl","fs-ctl"].forEach(function(id){ var c = $(id); c.muted = true; c.controls = true; });
+
+var contact = $("site-contact");
+
+function visuals(loc){
+  var r = loc.r, off = loc.off, t = loc.soff, neg = false;
+  switch (r.id) {
+    case "fv": {
+      fvIds.forEach(function(id, k){ var v = V(id); if (k === loc.si) { show(v); runVid(v, t, true); } else hide(v); });
+      break; }
+    case "zool": runVid(V("zool-v"), off, true); break;
+    case "gb": {
+      var a = gbA, b = gbB;
+      if (loc.si === 0) { show(a); hide(b); } else { show(b); hide(a); }
+      var m = loc.si === 0 ? a : b;
+      if (m.readyState >= 1 && Math.abs(m.currentTime - t) > 0.7) seek(m, t);
+      if (speed !== 1) { try { m.playbackRate = Math.min(speed, 16); } catch (e) {} }
+      if (sound) { if (m.paused && curMedia === m) play(m); }
+      else { m.muted = true; if (m.paused) play(m); }
+      break; }
+    case "td": {
+      var tv = V("td-v"); tv.className = tdStates[loc.si % tdStates.length]; runVid(tv, off, true); break; }
+    case "fmk": {
+      var fv = V("fmk-v"), want = loc.si < 6 ? FMK_A : FMK_B;
+      if (fv.getAttribute("src") !== want) { fv.setAttribute("src", want); fv.load(); }
+      runVid(fv, off, true); break; }
+    case "lcc": {
+      neg = off >= r.dur / 2;
+      $("lcc-stage").classList.toggle("neg", neg);
+      runVid(V("lcc-pos"), off, true); runVid(V("lcc-neg"), off, true);
+      mirrorCtl("lcc-ctl", r.segs[0][0], off, sound); break; }
+    case "fs": {
+      neg = off >= 300.0;
+      $("fs-stage").classList.toggle("neg", neg);
+      r.el.classList.toggle("neg", neg);
+      runVid(V("fs-pos"), off, true); runVid(V("fs-neg"), off, true);
+      runVid(V("fs-bgpos"), off, true); runVid(V("fs-bgneg"), off, true);
+      var w = 0; for (var j = 0; j < FS_MENU.length; j++) if (off >= FS_MENU[j][0]) w = j + 1;
+      if (fsShown < 0) fsShown = w;
+      if (sound && w > fsShown && audioCtx()) shutter();
+      fsShown = w;
+      var sp = $("fs-menu").children; for (var k2 = 0; k2 < FS_MENU.length; k2++) sp[k2].classList.toggle("on", k2 < w);
+      $("fs-datestamp").classList.toggle("on", off >= 505 && off < 507.5);
+      mirrorCtl("fs-ctl", r.segs[0][0], off, sound); break; }
+    case "ern": {
+      var idx = 0; for (var i3 = 0; i3 < ERN.length; i3++) if (off >= ERN[i3][0]) idx = i3;
+      $("ern-now").textContent = ERN[idx][1];
+      $("ern-side").textContent = "side " + ERN[idx][2].toLowerCase();
+      for (var j3 = 0; j3 < ernItems.length; j3++) ernItems[j3].classList.toggle("on", j3 === idx);
+      $("ern-stage").classList.toggle("neg", off >= ERN[6][0]);
+      runVid(V("ern-still"), off, true); runVid(V("ern-map"), off, true); break; }
+    case "xm": {
+      runVid(V("xm-v"), off, true);
+      $("xm-hint").classList.toggle("on", !sound); break; }
+    default: { /* TV-loop releases */
+      var sideB = {pie:1366.45, oob:Infinity, birds:259.45, bd:234.590, obe:187.2385, ome:220.913014, bun:257.365}[r.id];
+      neg = off >= sideB;
+      var bg = r.el.querySelector("video"); bg.classList.toggle("neg", neg);
+      var cap = r.el.querySelector(".cap"); if (cap) cap.classList.toggle("neg", neg);
+      runVid(bg, off, true);
+    }
+  }
+  contact.classList.toggle("neg", neg && r.id !== "ern");
+  contact.classList.toggle("lift", r.id === "fs");
+}
+
+/* preload the next segment / release shortly before it starts */
+function preloadNext(loc){
+  var r = loc.r, nxt = null;
+  if (loc.si + 1 < r.segs.length) nxt = {r:r, si:loc.si + 1, left: r.segs[loc.si][1] - loc.soff};
+  else { var nr = REL[(loc.i + 1) % REL.length]; nxt = {r:nr, si:0, left: r.dur - loc.off}; }
+  if (nxt.left > 45) return;
+  if (nxt.r.video) { var v = nxt.si === 0 ? gbA : gbB; if (v.preload !== "auto") { v.preload = "auto"; try { v.load(); } catch (e) {} } return; }
+  var a = pool[nxt.r.segs[nxt.si][0]];
+  if (a && a.preload !== "auto") { a.preload = "auto"; a.setAttribute("src", nxt.r.segs[nxt.si][0]); try { a.load(); } catch (e) {} }
+  if (nxt.si === 0 || nxt.r !== r) {
+    Array.prototype.forEach.call(nxt.r.el.querySelectorAll("video"), function(v){ if (v.preload !== "auto") { v.preload = "auto"; try { v.load(); } catch (e) {} } });
+  }
+}
+
+function setRelease(r){
+  if (cur === r) return;
+  if (cur) { cur.el.classList.remove("on"); pauseAll(cur.el); if (cur.id === "fs") fsShown = -1; }
+  cur = r; r.el.classList.add("on");
+  document.body.setAttribute("data-release", r.id);
+}
+
+function tick(){
+  var p = pos(), loc = locate(p);
+  setRelease(loc.r);
+  var key = keyFor(loc);
+  if (key !== curKey) startCurrent(loc, true);
+  else if (sound && curMedia) {
+    if (curMedia.paused && !curMedia.ended) play(curMedia);
+    var drift = curMedia.currentTime - loc.soff;
+    if (Math.abs(drift) > 0.6 && curMedia.readyState >= 2 && !curMedia.seeking && speed === 1) seek(curMedia, loc.soff);
+  } else if (!sound && curMedia && curMedia.readyState >= 1 && Math.abs(curMedia.currentTime - loc.soff) > 0.6 && !curMedia.seeking) {
+    seek(curMedia, loc.soff);
+  }
+  visuals(loc);
+  preloadNext(loc);
+}
+setInterval(tick, 150);
+
+/* ---------- first tap turns the sound on, tuned to the broadcast ---------- */
+function unlockAll(){
+  /* start every pooled element inside the gesture so later switches need no tap (iOS) */
+  Object.keys(pool).forEach(function(k){
+    var a = pool[k];
+    if (a === curMedia) return;
+    a.muted = true;
+    var q = a.play();
+    try { a.pause(); } catch (e) {}
+    if (q && q.then) q.then(function(){ if (a !== curMedia) a.pause(); a.muted = false; }, function(){ a.muted = false; });
+    else a.muted = false;
+  });
+  [gbA, gbB].forEach(function(v){ if (v !== curMedia) { var q = v.play(); if (q && q.catch) q.catch(function(){}); } });
+}
+function tuneIn(){
+  if (sound) return;
+  sound = true;
+  var loc = locate(pos());
+  setRelease(loc.r);
+  startCurrent(loc, true);
+  unlockAll();
+  var m = curMedia;
+  if (m) {
+    if (m.tagName === "VIDEO") m.muted = false;
+    var q = m.play();
+    if (q && q.then) q.then(function(){}, function(){ sound = false; });
+  }
+  $("xm-hint").classList.remove("on");
+  tick();
+}
+function onTap(ev){
+  var t = ev.target;
+  if (t && t.closest && (t.closest("#site-contact") || t.closest("#ern-flip"))) return;
+  if (!sound) tuneIn();
+}
+["pointerdown","touchend","click","keydown"].forEach(function(e){
+  document.addEventListener(e, function(ev){
+    if (e === "keydown" && ev.key !== " " && ev.key !== "Enter") return;
+    onTap(ev);
+  }, true);
+});
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) tick(); });
+
+/* expose state for testing */
+window.__radio = {
+  state: function(){
+    var p = pos(), loc = locate(p), m = curMedia;
+    return {pos:p, release:loc.r.id, index:loc.i, offset:loc.off, seg:loc.si, segOffset:loc.soff, sound:sound,
+      src: m ? (m.currentSrc || m.getAttribute("src")) : null, mediaTime: m ? m.currentTime : null,
+      paused: m ? m.paused : null, muted: m ? m.muted : null, total: TOTAL, skew: skew,
+      playing: Object.keys(pool).filter(function(k){ return !pool[k].paused; }).concat([gbA, gbB].filter(function(v){ return !v.paused && !v.muted; }).map(function(v){ return v.id; }))};
+  },
+  schedule: REL.map(function(r){ return {id:r.id, start:r.start, dur:r.dur}; })
+};
+tick();
 })();
 </script>
 </body></html>

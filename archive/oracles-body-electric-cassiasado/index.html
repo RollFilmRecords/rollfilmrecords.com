@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roll Film Records</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rollfilmrecords.com/">
+<meta property="og:title" content="Roll Film Records">
+<meta property="og:description" content="Roll Film Records">
+<meta property="og:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roll Film Records">
+<meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center bottom;background:#000;display:block;pointer-events:none}
+#bg.neg{filter:invert(1)}
+#bandcamp-ring{position:fixed;display:block;border-radius:50%;background:transparent;border:0;outline:none;box-shadow:none;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;text-decoration:none}
+#bandcamp-ring:focus{outline:none}
+#bandcamp-ring:hover{box-shadow:0 0 14px 4px rgba(70,150,255,.55),inset 0 0 10px 2px rgba(90,170,255,.35)}
+#bandcamp-ring.neg:hover{box-shadow:0 0 14px 4px rgba(255,170,60,.55),inset 0 0 10px 2px rgba(255,180,80,.35)}
+#oracle-caption{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:clamp(11px,1.3vw,13px);letter-spacing:0.08em;color:rgba(245,240,232,0.82);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.45);pointer-events:none;z-index:4;white-space:nowrap}
+#oracle-caption.neg{filter:invert(1)}
+audio{display:none}
+</style>
+</head><body>
+<video id="bg" src="/loops/oracles-clip-01-loop.mp4?v=20261228" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
+<a id="bandcamp-ring" href="https://rollfilmrecords.bandcamp.com" target="_blank" rel="noopener" aria-label="Roll Film Records Bandcamp"></a>
+<audio id="tape" src="/loops/oracles-body-electric-cassiasado.mp3?v=20261228" loop preload="auto"></audio>
+<div id="oracle-caption">The Oracles — Optimus Grimes · Coming soon</div>
+<script>
+(function(){
+var SIDE_B_AT=187.2385;
+/* Top rotary knob on the right of the mini-TV, measured on the 1920x1080 Oracles Clip 01 frame */
+var SRC_W=1920,SRC_H=1080,RING_X=1690,RING_Y=393,RING_R=76,HIT_R=88;
+var bg=document.getElementById("bg");
+var ring=document.getElementById("bandcamp-ring");
+var tape=document.getElementById("tape");
+var caption=document.getElementById("oracle-caption");
+
+/* rendered box of the object-fit:cover, object-position:50% 100% video */
+function place(){
+var vw=window.innerWidth,vh=window.innerHeight;
+var s=Math.max(vw/SRC_W,vh/SRC_H);
+var rw=SRC_W*s,rh=SRC_H*s;
+var ox=(vw-rw)*0.5,oy=(vh-rh)*1.0;
+var cx=ox+RING_X*s,cy=oy+RING_Y*s;
+var r=Math.max(HIT_R*s,22);
+ring.style.left=(cx-r)+"px";
+ring.style.top=(cy-r)+"px";
+ring.style.width=(2*r)+"px";
+ring.style.height=(2*r)+"px";
+}
+window.addEventListener("resize",place);
+window.addEventListener("orientationchange",place);
+window.addEventListener("load",place);
+if(window.visualViewport)window.visualViewport.addEventListener("resize",place);
+place();
+
+function keepVideo(){bg.muted=true;if(bg.paused){var p=bg.play();if(p&&p.catch)p.catch(function(){});}}
+keepVideo();
+bg.addEventListener("pause",function(){setTimeout(keepVideo,50);});
+
+/* instant hard cut to negative once Side B starts */
+function sync(){
+var neg=(tape.currentTime||0)>=SIDE_B_AT;
+bg.classList.toggle("neg",neg);
+ring.classList.toggle("neg",neg);
+caption.classList.toggle("neg",neg);
+}
+["timeupdate","seeked","seeking","loadedmetadata","durationchange","play","pause","ended"].forEach(function(e){tape.addEventListener(e,sync);});
+setInterval(sync,200);
+sync();
+
+/* audio: try to start on load; browsers that block it wait for the first tap */
+var started=false;
+function tryAuto(){
+var p=tape.play();
+if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}
+}
+tryAuto();
+
+function onRing(ev){
+var t=ev&&ev.target;
+if(t&&(t===ring||ring.contains(t)))return true;
+if(ev&&typeof ev.clientX==="number"){var b=ring.getBoundingClientRect();
+if(ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom)return true;}
+return false;
+}
+["pointerdown","touchstart","mousedown"].forEach(function(e){ring.addEventListener(e,function(ev){ev.stopPropagation();});});
+ring.addEventListener("click",function(ev){ev.stopPropagation();});
+
+var last=0;
+function tap(ev){
+if(onRing(ev))return;
+var now=Date.now();if(now-last<350)return;last=now;
+keepVideo();
+if(!started||tape.paused){
+var p=tape.play();
+if(p&&p.then){p.then(function(){started=true;}).catch(function(){});}else{started=true;}
+}else{
+tape.pause();
+}
+}
+document.addEventListener("click",tap);
+document.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter"){if(document.activeElement===ring)return;ev.preventDefault();tap(ev);}});
+})();
+</script>
+</body></html>

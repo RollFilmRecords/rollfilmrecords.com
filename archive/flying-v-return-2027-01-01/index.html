@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roll Film Records</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rollfilmrecords.com/">
+<meta property="og:title" content="Roll Film Records">
+<meta property="og:description" content="Roll Film Records">
+<meta property="og:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<meta property="og:image:width" content="931">
+<meta property="og:image:height" content="931">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roll Film Records">
+<meta name="twitter:image" content="https://rollfilmrecords.com/og-share-blur.jpg">
+<link rel="preload" href="/loops/flying-v.mp4" as="video" type="video/mp4">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover}#b{visibility:hidden}#site-contact{position:fixed;left:12px;bottom:10px;z-index:5;text-align:left;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:10px;letter-spacing:0.08em;color:rgba(245,240,232,0.58)}#site-contact a{color:inherit;text-decoration:none}</style>
+</head><body>
+<video id="a" src="/loops/flying-v.mp4" autoplay muted loop playsinline preload="auto"></video>
+<video id="b" src="/loops/flying-v-back-half-neg.mp4" muted loop playsinline preload="auto"></video>
+<video id="c" src="/loops/ernest-loop-2.mp4" muted loop playsinline preload="auto" style="visibility:hidden"></video>
+<video id="d" src="/loops/ernest-rev-neg.mp4" muted loop playsinline preload="auto" style="visibility:hidden"></video>
+<!-- persistent contact line — keep on every release -->
+<div id="site-contact"><a id="site-contact-link" href="mailto:dethpony@rollfilmrecords.com" onclick="event.stopPropagation()">dethpony@rollfilmrecords.com</a></div>
+<audio id="s1" src="/loops/box-12min.mp3" preload="auto"></audio>
+<audio id="s2" src="/loops/zool-12min.mp3" preload="auto"></audio>
+<audio id="s3" src="/loops/ernest-album.mp3" preload="auto"></audio>
+<audio id="s4" src="/loops/block4-album.mp3" preload="auto"></audio>
+<script>
+(function(){
+var A=document.getElementById("a"),B=document.getElementById("b"),S1=document.getElementById("s1"),S2=document.getElementById("s2"),C=document.getElementById("c"),S3=document.getElementById("s3"),D=document.getElementById("d"),S4=document.getElementById("s4"),go=false;
+A.muted=true;B.muted=true;C.muted=true;D.muted=true;var p=A.play();if(p&&p.catch)p.catch(function(){});
+function swap(from,to){try{to.currentTime=0;}catch(e){}var q=to.play();if(q&&q.catch)q.catch(function(){});to.style.visibility="visible";from.style.visibility="hidden";from.pause();}
+function next(from,to,snd){swap(from,to);try{snd.currentTime=0;}catch(e){}snd.play();}
+S1.addEventListener("ended",function(){next(A,B,S2);});
+S2.addEventListener("ended",function(){next(B,C,S3);});
+S3.addEventListener("ended",function(){next(C,D,S4);});
+S4.addEventListener("ended",function(){next(D,A,S1);});
+var ev=["pointerdown","click","touchstart","keydown"];
+function start(){if(go)return;var q=S1.play();if(q&&q.then){q.then(function(){go=true;ev.forEach(function(e){document.removeEventListener(e,start,true);});}).catch(function(){});}else{go=true;}}
+ev.forEach(function(e){document.addEventListener(e,start,true);});
+})();
+</script>
+</body></html>
