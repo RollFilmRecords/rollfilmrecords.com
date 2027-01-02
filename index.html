@@ -25,6 +25,10 @@ audio{display:none}
 #site-contact{text-shadow:0 0 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.8),0 1px 2px rgba(0,0,0,.9);background:rgba(0,0,0,.38);padding:2px 5px;border-radius:3px;left:8px}
 #site-contact.lift{bottom:80px}
 
+/* one door to the record shop, bottom-right, same quiet line as the contact */
+#site-shop{position:fixed;right:8px;bottom:10px;z-index:50;font-family:"Courier New",Courier,"Lucida Console",monospace;font-size:10px;letter-spacing:0.08em;color:rgba(245,240,232,0.58);text-shadow:0 0 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.8),0 1px 2px rgba(0,0,0,.9);background:rgba(0,0,0,.38);padding:2px 5px;border-radius:3px}
+#site-shop a{color:inherit;text-decoration:none}
+
 /* 1 flying V mixtape */
 #r-fv video{position:absolute;inset:0;width:100vw;height:100vh;object-fit:cover}
 #r-fv .hid{visibility:hidden}
@@ -257,6 +261,7 @@ audio{display:none}
 
 <!-- persistent contact line: the only link -->
 <div id="site-contact"><a id="site-contact-link" href="mailto:dethpony@rollfilmrecords.com">dethpony@rollfilmrecords.com</a></div>
+<div id="site-shop"><a id="site-shop-link" href="https://rollfilmrecords.github.io/shop/">the shop</a></div>
 
 <div id="audio-pool" hidden></div>
 <script>
@@ -590,7 +595,7 @@ function tuneIn(){
 }
 function onTap(ev){
   var t = ev.target;
-  if (t && t.closest && (t.closest("#site-contact") || t.closest("#ern-flip"))) return;
+  if (t && t.closest && (t.closest("#site-contact") || t.closest("#site-shop") || t.closest("#ern-flip"))) return;
   if (!sound) tuneIn();
 }
 ["pointerdown","touchend","click","keydown"].forEach(function(e){
